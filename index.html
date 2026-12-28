@@ -47,6 +47,8 @@ body.cut,html:has(.cut){background:#000}
 .cta:hover{transform:translate(calc(var(--u)*3),calc(var(--u)*3));box-shadow:calc(var(--u)*6) calc(var(--u)*6) 0 var(--navy)}
 .cta:active{transform:translate(calc(var(--u)*9),calc(var(--u)*9));box-shadow:0 0 0 var(--navy)}
 #start{font-size:calc(var(--u)*44);padding:calc(var(--u)*24) calc(var(--u)*56) calc(var(--u)*26);margin-top:calc(var(--u)*52)}
+#again{display:block;width:max-content;font-size:calc(var(--u)*34);font-weight:700;line-height:1.2;padding:calc(var(--u)*14) calc(var(--u)*40) calc(var(--u)*16);margin-top:calc(var(--u)*34);background:none;border:calc(var(--u)*4) solid #fff;border-radius:999px;cursor:pointer;transition:opacity .5s}
+#again:hover{background:#fff;color:var(--blue)}#again[hidden],body:not(.gate) #again{display:none}.saved #hint{visibility:hidden}.mid.saved #hint{display:none}.hold #again{opacity:0}
 body:not(.gate) #start{display:none}
 #foot{width:calc(100% + var(--u)*var(--fx,130));min-height:calc(var(--u)*190);display:flex;flex-direction:column;justify-content:flex-end}
 #hint{font-size:calc(var(--u)*26);font-weight:600;color:var(--mist)}
@@ -80,7 +82,7 @@ body.gate.hold{cursor:none}
 .sq #card{height:calc(var(--k)*1010);margin-top:calc(var(--k)*-515)}.sq #ticket{height:calc(var(--k)*860)}
 .sq #digits{width:100%;height:calc(var(--k)*610)}
 .sq #stub{width:100%;height:calc(var(--k)*250);top:auto;bottom:0}.sq #stub div{transform:translate(-50%,-50%);display:flex;align-items:baseline;gap:calc(var(--k)*52);font-size:calc(var(--k)*124)}.sq #stub small{font-size:calc(var(--k)*70);margin:0}
-.mid #hint{font-size:calc(var(--u)*32);line-height:1.35}.mid #foot #start{margin:0 0 calc(var(--u)*40);align-self:flex-start}.mid #foot h2{font-size:calc(var(--u)*38)}.mid #chips{flex-wrap:wrap}
+.mid #hint{font-size:calc(var(--u)*32);line-height:1.35}.mid #foot #start{margin:0 0 calc(var(--u)*40);align-self:flex-start}.mid #foot #again{margin:0;align-self:flex-start}.mid #foot h2{font-size:calc(var(--u)*38)}.mid #chips{flex-wrap:wrap}
 
 
 .sq #card h2{font-size:calc(var(--k)*134);margin-top:calc(var(--k)*-24)}
@@ -156,7 +158,7 @@ dialog input[type=radio],dialog input[type=checkbox]{width:20px;height:20px;acce
   <svg id="pointer" viewBox="0 0 170 110" aria-hidden="true"><path d="M44 18 158 48q12 7 0 14L44 92A37 37 0 0 1 44 18Z" transform="translate(6 7)" fill="#16182D"/><path d="M44 18 158 48q12 7 0 14L44 92A37 37 0 0 1 44 18Z" fill="#fff" stroke="#16182D" stroke-width="7" stroke-linejoin="round"/><circle cx="40" cy="55" r="13" fill="#FF6B2C" stroke="#16182D" stroke-width="6"/></svg>
   <section id="side">
     <svg id="logo" viewBox="0 0 788 108" role="img" aria-label="onelittleweb"><use href="#globe" fill="url(#gg)"/><use href="#word" fill="#fff"/></svg>
-    <div id="slot"><div id="title"><h1></h1><p></p><button id="start" class="cta" type="button">Start the draw</button></div><div id="now" aria-hidden="true"><p id="for"></p><div id="live" class="cells"></div></div></div>
+    <div id="slot"><div id="title"><h1></h1><p></p><button id="start" class="cta" type="button">Start the draw</button><button id="again" type="button" hidden>Start again</button></div><div id="now" aria-hidden="true"><p id="for"></p><div id="live" class="cells"></div></div></div>
     <div id="foot"><p id="hint">Space spins. C shows the controls. R starts a rehearsal.</p><div id="won" hidden><h2></h2><div id="chips"></div></div></div>
   </section>
 </main>
@@ -178,6 +180,7 @@ dialog input[type=radio],dialog input[type=checkbox]{width:20px;height:20px;acce
   <button class="go" id="bGo" type="button"><span>Spin</span><kbd>Space</kbd></button>
   <button id="bAbsent" type="button">Not here, draw again<kbd>X</kbd></button>
   <button id="bUndo" type="button">Undo last<kbd>U</kbd></button>
+  <button id="bAgain" type="button">Start again<kbd>S</kbd></button>
   <button id="bBoard" type="button"><span>Winners</span><kbd>W</kbd></button>
   <button id="bSet" type="button">Numbers<kbd>N</kbd></button>
   <button id="bReh" type="button"><span>Rehearse</span><kbd>R</kbd></button>
@@ -379,7 +382,7 @@ function layout() {
   Object.assign($("#wall").style, { width: W + "px", height: H + "px", transform: sx === 1 ? "none" : `scaleX(${sx})` });
   const tall = W < H * 1.05; mid = !tall && W < H * 1.62;
   B.classList.toggle("cut", S.fit === "pixels"); B.classList.toggle("mid", mid); B.classList.toggle("sq", mid || tall);
-  mid ? $("#foot").prepend($("#start")) : $("#title").append($("#start"));
+  mid ? $("#foot").prepend($("#start"), $("#again")) : $("#title").append($("#start"), $("#again"));
   u = tall ? Math.min(W / 1080, H / 1700) : mid ? Math.min(H / 1080, W / 1500) : Math.min(H / 1080, W / 1920);
   const st = document.documentElement.style; st.setProperty("--u", u + "px"); st.setProperty("--k", (mid || tall ? Math.min(W / 1850, H / 1110) : Math.min(W / 1900, H / 1010)) + "px");
   if (tall) { R = Math.min(W * .74, H * .36); cx = W * .97; cy = H * .7; }
@@ -419,7 +422,7 @@ function text() {
     const cw = (pz === null ? 48 : 48 + 92) * u + 28.5 * u * Math.max(...ws.map(x => x.n.length)), per = Math.max(1, Math.floor((w + (mid ? 58 : 148) * u) / (cw * .9 + 18 * u)));
     ws.slice(-Math.min(mid ? per * 2 : per, 6)).reverse().forEach(x => { const d = document.createElement("div"); d.className = "chip"; if (x.p) { const b = document.createElement("b"); b.textContent = Core.ord(x.p); d.append(b); } d.append(x.n); c.append(d); });
   }
-  $("#start").textContent = parked ? "Rehearse" : done ? "Show the results" : S.log.length ? "Continue" : "Start the draw";
+  $("#start").textContent = parked ? "Rehearse" : done ? "Show the results" : S.log.length ? "Continue" : "Start the draw"; $("#again").hidden = !S.log.length; B.classList.toggle("saved", S.log.length > 0);
 }
 
 /* --- wheel drawing: painted once per change, then only rotated --- */
@@ -604,6 +607,16 @@ function undo() {
 }
 function ask(t, b, yes, fn) { $("#askT").textContent = t; $("#askB").textContent = b; $("#askYes").textContent = yes; $("#askYes").onclick = () => { $("#ask").close(); fn(); }; $("#ask").showModal(); $("#askNo").focus(); }
 $("#askNo").onclick = () => $("#ask").close();
+/* Clears the winners and goes back to the first draw. Tickets, titles, prizes and wall settings stay. Cancel has the focus, so a stray Space or Enter changes nothing. */
+function startAgain() {
+  if (!(mode === "gate" || mode === "idle" || mode === "reveal") || !ready() || !S.log.length) return;
+  document.activeElement?.blur(); const n = S.nums.length, from = Core.prize({ ...S, log: [] });
+  ask(parked ? "Start the rehearsal again?" : "Start the draw again?", (parked ? "This clears the rehearsal winners only. The real draw stays as it is." : `This clears all winners and puts all ${n.toLocaleString("en")} ${n === 1 ? "number" : "numbers"} back on the wheel. It can't be undone.`) + (from ? ` The draw begins again with the ${prizeName(from)}.` : ""), "Start again", () => {
+    S.log = []; save(); parts = []; sound(s => s.hush());
+    const f = () => { B.classList.remove("boarding", "fin", "grand"); controls(false); if (mode === "gate") return begin(); rebuild(); bar(); };
+    mode === "reveal" ? closeReveal(f) : f();
+  });
+}
 /* Rehearse with a clean slate, then go back to the start screen with the real draw exactly as it was. */
 function rehearse() {
   if (!ready() || !(mode === "gate" || mode === "idle" || mode === "reveal")) return;
@@ -628,7 +641,7 @@ function begin() {
 function bar() {
   const free = mode === "idle" || mode === "reveal", p = Core.pool(S).length;
   $("#bGo span").textContent = over() ? "Show the results" : boarding() ? "Back to the wheel" : mode === "reveal" ? (Core.prize(S) ? "Next: " + prizeName(Core.prize(S)) : "Next draw") : mode === "spinning" ? "Spinning" : Core.prize(S) ? "Spin for " + prizeName(Core.prize(S)) : "Spin"; $("#bGo").disabled = !free || (boarding() && over()) || (mode === "idle" && !p && !boarding() && !over());
-  $("#bAbsent").hidden = mode !== "reveal"; $("#bUndo").disabled = !free || !S.log.length; $("#bBoard").disabled = !free; $("#bBoard span").textContent = boarding() ? "Hide winners" : "Winners"; $("#bSet").disabled = !free; $("#bReh").disabled = !free; $("#bReh span").textContent = parked ? "End rehearsal" : "Rehearse"; $("#bMute span").textContent = S.mute ? "Sound off" : "Sound on";
+  $("#bAbsent").hidden = mode !== "reveal"; $("#bUndo").disabled = !free || !S.log.length; $("#bAgain").disabled = !free || !S.log.length; $("#bBoard").disabled = !free; $("#bBoard span").textContent = boarding() ? "Hide winners" : "Winners"; $("#bSet").disabled = !free; $("#bReh").disabled = !free; $("#bReh span").textContent = parked ? "End rehearsal" : "Rehearse"; $("#bMute span").textContent = S.mute ? "Sound off" : "Sound on";
 }
 
 /* --- numbers and settings --- */
@@ -644,18 +657,18 @@ $("#pDefault").onclick = () => { fN.value = Core.DEFAULT.join("\n"); count(); };
 $("#pClear").onclick = () => ask("Clear all winners?", `All ${S.log.length} drawn ${S.log.length === 1 ? "number goes" : "numbers go"} back on the wheel. This can't be undone.`, "Clear winners", () => { S.log = []; save(); $("#pClear").disabled = true; B.classList.remove("boarding"); rebuild(); bar(); toast("All winners cleared."); });
 $("#pSave").onclick = () => { count(); if (!pn.list.length) { fN.focus(); return; } S.event = $("#fEvent").value.trim(); S.draw = $("#fDraw").value.trim(); S.nums = pn.list; S.repeat = $("#fRepeat").checked; S.fit = document.querySelector("[name=fit]:checked")?.value || "fill"; const num = (e, lo, hi, d) => { const v = +e.value; return v >= lo && v <= hi ? v : d; }; S.prizes = Math.floor(num($("#fPrizes"), 0, 50, S.prizes)); S.names = $("#fNames").value.split("\n").map(x => x.trim().slice(0, 60)); while (S.names.length && !S.names[S.names.length - 1]) S.names.pop(); S.ratio = [num(fRw, 1, 200, S.ratio[0]), num(fRh, 1, 200, S.ratio[1])]; S.px = [num(fPw, 200, 8000, S.px[0]), num(fPh, 200, 8000, S.px[1])]; S.len = +(document.querySelector("[name=len]:checked")?.value || 11); save(); $("#panel").close(); B.classList.remove("boarding"); rebuild(); layout(); bar(); toast(`Saved. ${Core.pool(S).length.toLocaleString("en")} numbers are in the draw.`); };
 document.querySelectorAll("dialog form").forEach(f => f.addEventListener("submit", e => e.preventDefault()));
-document.querySelectorAll("dialog").forEach(d => d.addEventListener("close", () => { lockUntil = performance.now() + 400; stir(); }));
+document.querySelectorAll("dialog").forEach(d => d.addEventListener("close", () => { lockUntil = performance.now() + 400; if (d.id !== "ask" || mode === "gate") stir(); }));
 
 /* --- input --- */
-$("#start").onclick = begin; $("#wheel").onclick = () => mode === "idle" && !boarding() && next();
-const acts = { bGo: next, bAbsent: absent, bUndo: undo, bBoard: () => ready() && board(), bSet: openPanel, bMute: mute, bFull: full, bHide: () => controls(false), bReh: rehearse };
+$("#start").onclick = begin; $("#again").onclick = startAgain; $("#wheel").onclick = () => mode === "idle" && !boarding() && next();
+const acts = { bGo: next, bAbsent: absent, bUndo: undo, bAgain: startAgain, bBoard: () => ready() && board(), bSet: openPanel, bMute: mute, bFull: full, bHide: () => controls(false), bReh: rehearse };
 for (const id in acts) $("#" + id).addEventListener("click", e => { if (e.detail) e.currentTarget.blur(); acts[id](); });
-const keys = { " ": next, Enter: next, PageDown: next, ArrowRight: next, x: absent, u: undo, w: () => ready() && board(), n: openPanel, m: mute, f: full, r: rehearse, c: () => controls(!B.classList.contains("ctl"), 9000) };
+const keys = { " ": next, Enter: next, PageDown: next, ArrowRight: next, x: absent, u: undo, s: startAgain, w: () => ready() && board(), n: openPanel, m: mute, f: full, r: rehearse, c: () => controls(!B.classList.contains("ctl"), 9000) };
 addEventListener("keydown", e => {
   if (e.repeat || e.ctrlKey || e.metaKey || e.altKey || document.querySelector("dialog[open]")) return;
   if ((e.key === " " || e.key === "Enter") && e.target.closest?.("button")) return;
   const k = keys[e.key.length === 1 ? e.key.toLowerCase() : e.key]; if (!k) return; e.preventDefault();
-  if (mode === "gate" && k !== next && k !== rehearse && k !== full) return; k();
+  if (mode === "gate" && k !== next && k !== rehearse && k !== full && k !== startAgain) return; k();
 });
 /* The controls and the pointer stay off the wall while the wheel spins, on the winner and on the results.
    There, only the C key (or a tap on a touch screen) brings them up. Between draws, moving the mouse does too. */
