@@ -150,7 +150,7 @@ body.home{cursor:default!important}body.ds{cursor:none!important}body.ds:is(.dct
 #games{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*44)}
 #games button{position:relative;overflow:hidden;text-align:left;padding:calc(var(--u)*44) calc(var(--u)*48);border:calc(var(--u)*6) solid var(--navy);border-radius:calc(var(--u)*40);box-shadow:calc(var(--u)*12) calc(var(--u)*12) 0 var(--navy);cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;transition:transform .12s,box-shadow .12s}
 #games button:hover{transform:translate(calc(var(--u)*4),calc(var(--u)*4));box-shadow:calc(var(--u)*8) calc(var(--u)*8) 0 var(--navy)}
-#games b{font-weight:800;font-size:calc(var(--u)*112);line-height:1;letter-spacing:-.04em}
+#games b{position:relative;z-index:1;white-space:nowrap;font-weight:800;font-size:calc(var(--u)*104);line-height:1;letter-spacing:-.04em}
 #gSpin{background:#fff;color:var(--blue)}#gShow{background:var(--orange);color:var(--navy)}
 .mini{position:absolute;left:50%;top:calc(var(--u)*250);width:calc(var(--u)*760);height:calc(var(--u)*760);margin-left:calc(var(--u)*-380);border-radius:50%;border:calc(var(--u)*22) solid var(--navy);background:conic-gradient(var(--orange) 0 8.333%,var(--blue) 0 16.667%,var(--navy) 0 25%,var(--orange) 0 33.333%,var(--blue) 0 41.667%,var(--navy) 0 50%,var(--orange) 0 58.333%,var(--blue) 0 66.667%,var(--navy) 0 75%,var(--orange) 0 83.333%,var(--blue) 0 91.667%,var(--navy) 0);animation:turn 40s linear infinite}
 .hubm{position:absolute;left:50%;top:calc(var(--u)*530);width:calc(var(--u)*200);height:calc(var(--u)*200);margin-left:calc(var(--u)*-100);border-radius:50%;background:#fff;border:calc(var(--u)*14) solid var(--navy);display:grid;place-items:center}.hubm svg{width:66%;margin-left:-5%;overflow:visible}
@@ -164,7 +164,7 @@ body.home{cursor:default!important}body.ds{cursor:none!important}body.ds:is(.dct
 .t0{background:var(--orange);color:var(--navy)}.t1{background:#fff;color:var(--blue)}
 .team .nm{flex:1;min-width:0;font-weight:800;line-height:1.12;letter-spacing:-.03em}
 .team .sc{flex:none;font-weight:800;font-size:calc(var(--u)*176);line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
-.team .tag{position:absolute;left:calc(var(--u)*34);bottom:calc(var(--u)*-30);background:var(--navy);color:#fff;font-weight:700;font-size:calc(var(--u)*34);line-height:1;padding:calc(var(--u)*10) calc(var(--u)*22) calc(var(--u)*13);border-radius:99px;display:none}
+.team .tag{position:absolute;left:calc(var(--u)*34);bottom:calc(var(--u)*-36);background:var(--navy);color:#fff;font-weight:700;font-size:calc(var(--u)*34);line-height:1;padding:calc(var(--u)*10) calc(var(--u)*22) calc(var(--u)*13);border-radius:99px;display:none}
 .team.on .tag{display:block}
 .nm,.big,.say,#dWinner{font-family:Manrope,AnekB,"Nirmala UI","Bangla Sangam MN",sans-serif;overflow-wrap:break-word}
 
@@ -469,8 +469,8 @@ class Sound {
   hush() { const t = this.c.currentTime; (this.live || []).forEach(g => { g.gain.cancelScheduledValues(t); g.gain.setTargetAtTime(0, t, .15); }); this.live = null; }
   /* Dumb Show: a tick every second, heavier in the last ten, and one sound for each turn of the game. */
   second(n, t = this.c.currentTime) {
-    const hot = n <= 10, f = hot ? (n % 2 ? 880 : 1175) : n % 2 ? 1250 : 1000; this.hiss(t, .03, "bandpass", 2600, 1.4, this.env(t, hot ? .5 : .2, .0008, .02, .1));
-    this.osc("triangle", f, t, .12, this.env(t, hot ? .4 : .12, .001, hot ? .1 : .05, .15)); if (hot) this.drum(t, .4 + (10 - n) * .03, 66);
+    const hot = n <= 10, f = hot ? (n % 2 ? 880 : 1175) : n % 2 ? 1250 : 1000; this.hiss(t, .03, "bandpass", 2600, 1.4, this.env(t, hot ? .5 : .34, .0008, .02, .1));
+    this.osc("triangle", f, t, .12, this.env(t, hot ? .4 : .22, .001, hot ? .1 : .05, .15)); if (hot) this.drum(t, .4 + (10 - n) * .03, 66);
   }
   go(t = this.c.currentTime) { this.drum(t, .6, 80); [0, 7, 12].forEach((n, i) => this.brass(293.66 * 2 ** (n / 12), t + i * .11, i === 2 ? .4 : .08, .09)); }
   buzz(t = this.c.currentTime) { const c = this.c, g = c.createGain(); g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(.3, t + .02); g.gain.setValueAtTime(.3, t + 1); g.gain.linearRampToValueAtTime(.0001, t + 1.15); const l = c.createBiquadFilter(); l.type = "lowpass"; l.frequency.value = 1500; l.connect(g); g.connect(this.bus); for (const f of [116.5, 123.5, 233]) this.osc("sawtooth", f, t, 1.2, l); this.drum(t, .8, 55); }
@@ -868,9 +868,9 @@ const DS = (() => {
       const x = D.res[i], r = el("div", "rw" + (i === D.r && D.ph === "result" ? " now" : "")); r.append(el("b", "", i + 1));
       if (!x) r.append(el("span", "nm")); else {
         r.append(D.names[i] ? el("span", "nm", D.names[i]) : el("span", "nm dimmed", x.w === t ? "Guessed it" : x.w === 1 - t ? "Stolen" : "Nobody got it"));
-        r.append(x.w < 0 ? el("i", "no", "0") : el("i", "t" + x.w, x.w === t ? "+" + PTS : `+${PTS} ${nm(x.w)}`));
+        r.append(x.w < 0 ? el("i", "no", "0") : el("i", "t" + x.w, x.w === t ? "+" + PTS : D.names[i] ? `Stolen +${PTS}` : `+${PTS} ${nm(x.w)}`));
       }
-      box.append(r);
+      box.append(r); const q = r.querySelector(".nm"); if (q.textContent) fit(q, 40);
     }
   }
   function clock() {
@@ -885,7 +885,7 @@ const DS = (() => {
     $("#dRound").textContent = ph === "setup" ? S.event : ph === "last" || ph === "final" ? "Final score" : D.r >= 10 ? "Tie-break" : `Round ${D.r + 1} of 10`;
     teams.forEach((t, i) => {
       const [n, sc, tag] = t.children; n.textContent = nm(i); if (!bump) sc.textContent = score(i);
-      t.classList.toggle("on", (ph === "ready" || ph === "act") ? i === me() : ph === "decide" && i === opp()); tag.textContent = ph === "decide" ? "Guessing" : "Acting"; fit(n, 74, 2);
+      t.classList.toggle("on", (ph === "ready" || ph === "act") ? i === me() : ph === "decide" && i === opp()); tag.textContent = ph === "decide" ? "Guessing" : "Acting"; fit(n, 74); if (parseFloat(n.style.fontSize) < 62 * u) fit(n, 62, 2);
     });
     if (see === "dTurn") { const b = $("#dTurn .big"); b.textContent = nm(me()); fit(b, 170, 2); $("#dTurn .say").textContent = "It's your turn. One of you acts, the rest guess."; }
     if (see === "dClock") clock();
@@ -1007,7 +1007,7 @@ function route() {
   const to = { "#raffle": "spin", "#dumb-show": "ds" }[location.hash] || "home"; if (to === game) return;
   if (game === "spin" && !(mode === "gate" || mode === "idle" || mode === "reveal")) { location.hash = "#raffle"; return; }      /* never leave a spin half way */
   document.querySelectorAll("dialog[open]").forEach(d => d.close()); if (game === "ds") DS.leave(); if (game === "spin") { controls(false); parts = []; sound(s => s.hush()); }
-  game = to; B.classList.toggle("home", to === "home"); B.classList.toggle("ds", to === "ds"); document.title = to === "ds" ? "Dumb Show" : "Raffle Draw"; $("#hEvent").textContent = S.event;
+  game = to; $("#stage").inert = to !== "spin"; B.classList.toggle("home", to === "home"); B.classList.toggle("ds", to === "ds"); document.title = to === "ds" ? "Dumb Show" : "Raffle Draw"; $("#hEvent").textContent = S.event;
   if (to === "ds") DS.enter(); if (to === "spin") { hold(20000); bar(); }
 }
 $("#gSpin").onclick = () => location.hash = "#raffle"; $("#gShow").onclick = () => location.hash = "#dumb-show";
