@@ -190,7 +190,7 @@ body.home{cursor:default!important}body.ds{cursor:none!important}body.ds:is(.dct
 #dCard{flex-direction:column;gap:calc(var(--u)*24)}
 .dcardon .team{height:calc(var(--u)*158)}.dcardon .team .sc{font-size:calc(var(--u)*138)}
 #dCard{gap:calc(var(--u)*20)!important}
-#dHead{flex:none;height:calc(var(--u)*98);display:flex;align-items:center;font-weight:800}#dHead:empty{display:none}#dHead .big{width:100%}#dHead .slot{border:calc(var(--u)*5) solid var(--navy);border-radius:calc(var(--u)*22);box-shadow:calc(var(--u)*7) calc(var(--u)*7) 0 var(--navy);padding:calc(var(--u)*2) calc(var(--u)*28) calc(var(--u)*8);white-space:nowrap}
+#dHead{flex:none;height:calc(var(--u)*98);display:flex;align-items:center;font-weight:800}#dHead:empty{display:none}#dHead .big{width:100%}#dHead .slot{border:calc(var(--u)*5) solid var(--navy);border-radius:calc(var(--u)*22);box-shadow:calc(var(--u)*7) calc(var(--u)*7) 0 var(--navy);padding:calc(var(--u)*8) calc(var(--u)*28) calc(var(--u)*8);white-space:nowrap}
 #dRows{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*7) calc(var(--u)*40)}
 .rw{display:flex;align-items:center;justify-content:flex-end;gap:calc(var(--u)*18);min-width:0;min-height:0;background:var(--deep);border-radius:calc(var(--u)*12);overflow:hidden;font-size:calc(var(--u)*36*var(--f,1));font-weight:700;padding-right:calc(var(--u)*38)}
 .rw>b{align-self:stretch;width:calc(var(--u)*74);display:grid;place-items:center;font-weight:800;line-height:1;flex:none}
@@ -222,7 +222,7 @@ body.home{cursor:default!important}body.ds{cursor:none!important}body.ds:is(.dct
 .bars div{flex:1;max-width:calc(var(--u)*760);min-width:0;height:calc(38% + var(--v,0)*62%);border:calc(var(--u)*8) solid #fff;border-bottom:0;border-radius:calc(var(--u)*44) calc(var(--u)*44) 0 0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:calc(var(--u)*30) calc(var(--u)*34) calc(var(--u)*44);overflow:hidden}
 .bars b{font-weight:800;font-size:calc(var(--u)*230);line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}.bars .nm{width:100%;text-align:center;font-weight:800;line-height:1.12;letter-spacing:-.03em}
 .hot .bars div{animation:shake .12s linear infinite}@keyframes shake{25%{transform:translate(calc(var(--u)*5),calc(var(--u)*-3))}75%{transform:translate(calc(var(--u)*-5),calc(var(--u)*3))}}
-#dAnd{display:grid;place-items:center;text-align:center;font-size:calc(var(--u)*190)}.fb #dAnd{animation:near 2.1s cubic-bezier(.3,0,.8,.6) both}@keyframes near{from{transform:scale(.72);opacity:0}25%{opacity:1}to{transform:scale(1.12)}}
+#dAnd{display:grid;place-items:center;text-align:center;font-size:calc(var(--u)*180)}.fb #dAnd{animation:near 2.1s cubic-bezier(.3,0,.8,.6) both}@keyframes near{from{transform:scale(.72);opacity:0}25%{opacity:1}to{transform:scale(1.04)}}
 .wt0 .rays,.wt2 .rays{background:repeating-conic-gradient(var(--amber) 0 7.5deg,var(--orange) 7.5deg 15deg)}.wt1 .rays{background:repeating-conic-gradient(#3a20ff 0 7.5deg,var(--blue) 7.5deg 15deg)}
 #dWho{display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:calc(var(--u)*60) calc(var(--u)*60) calc(var(--u)*56)}
 #dWho h2{font-size:calc(var(--u)*130);color:var(--navy)}.wt1 #dWho h2{color:var(--amber)}
@@ -241,6 +241,9 @@ body.home{cursor:default!important}body.ds{cursor:none!important}body.ds:is(.dct
 .pvb{position:absolute;right:calc(var(--u)*28);bottom:calc(var(--u)*28);z-index:2;background:#fff;color:var(--navy);border:calc(var(--u)*6) solid var(--navy);border-radius:99px;box-shadow:calc(var(--u)*6) calc(var(--u)*6) 0 var(--navy);font-weight:800;font-size:calc(var(--u)*56);line-height:1;padding:calc(var(--u)*20) calc(var(--u)*44) calc(var(--u)*27);cursor:pointer}.pvb:hover{background:var(--amber)}
 #pv{position:absolute;z-index:6;top:0;left:50%;transform:translateX(-50%);display:none;align-items:center;gap:calc(var(--k)*10);white-space:nowrap;--k:calc(var(--u)*1);background:#fff;color:var(--navy);border:solid var(--navy);border-width:0 calc(var(--u)*4) calc(var(--u)*4);border-radius:0 0 calc(var(--u)*20) calc(var(--u)*20);padding:calc(var(--k)*8) calc(var(--k)*10) calc(var(--k)*10);font-size:calc(var(--k)*28);line-height:1}
 .pv #pv{display:flex}.pvbig #pv{--k:calc(var(--u)*1.9)}#pv b{font-weight:800;margin:0 calc(var(--k)*8)}.pvbig #pv b{display:none}#pv button{border:0;border-radius:calc(var(--k)*12);background:var(--orange);color:var(--navy);font-weight:700;padding:calc(var(--k)*10) calc(var(--k)*16) calc(var(--k)*13);cursor:pointer}#pv button:hover{background:var(--amber)}#pv kbd{font:inherit;font-weight:800;opacity:.7;margin-left:calc(var(--k)*8)}#pvH{background:var(--mist)!important}
+#tab{position:absolute;z-index:6;top:0;left:50%;transform:translate(-50%,-110%);visibility:hidden;display:flex;gap:calc(var(--u)*12);white-space:nowrap;background:#fff;border:solid var(--navy);border-width:0 calc(var(--u)*4) calc(var(--u)*4);border-radius:0 0 calc(var(--u)*20) calc(var(--u)*20);padding:calc(var(--u)*9) calc(var(--u)*12) calc(var(--u)*12);font-size:calc(var(--u)*32);line-height:1;transition:transform .35s,visibility .35s}
+.tabon #tab{transform:translate(-50%,0);visibility:visible}#tab button{border:0;border-radius:calc(var(--u)*12);background:var(--orange);color:var(--navy);font-weight:700;padding:calc(var(--u)*11) calc(var(--u)*22) calc(var(--u)*14);cursor:pointer}#tab button:hover{background:var(--amber)}#tab #tabR{background:var(--mist)}#tab kbd{font:inherit;font-weight:800;opacity:.7;margin-left:calc(var(--u)*8)}#tab [hidden]{display:none}
+body.tabon.tabon{cursor:default!important}
 body.pv.pv{cursor:default!important}
 
 </style>
@@ -262,7 +265,7 @@ body.pv.pv{cursor:default!important}
   <section id="side">
     <svg id="logo" viewBox="0 0 788 108" role="img" aria-label="onelittleweb"><use href="#globe" fill="url(#gg)"/><use href="#word" fill="#fff"/></svg>
     <div id="slot"><div id="title"><h1></h1><p></p><button id="start" class="cta" type="button">Start the draw</button><button id="again" type="button" hidden>Start again</button></div><div id="now" aria-hidden="true"><p id="for"></p><div id="live" class="cells"></div></div></div>
-    <div id="foot"><p id="hint">Space spins. C shows the controls. R rehearses. H goes to the games.</p><div id="won" hidden><h2></h2><div id="chips"></div></div></div>
+    <div id="foot"><p id="hint">Space spins. C shows the controls. R rehearses. H goes home.</p><div id="won" hidden><h2></h2><div id="chips"></div></div></div>
   </section>
 </main>
 
@@ -299,7 +302,8 @@ body.pv.pv{cursor:default!important}
     <div id="dWho"><h2></h2><p id="dWinner"></p><div id="dSum"></div></div><div id="dFlash"></div></div>
   <div id="dFly" aria-hidden="true"><b>+10</b><small></small></div>
 </section>
-<div id="pv"><b>Preview</b><button type="button" id="pvJ">Skip<kbd>J</kbd></button><button type="button" id="pvE">Result<kbd>E</kbd></button><button type="button" id="pvH">Leave<kbd>H</kbd></button></div>
+<div id="pv"><b>Preview</b><button type="button" id="pvJ">Skip<kbd>J</kbd></button><button type="button" id="pvE">Result<kbd>E</kbd></button><button type="button" id="pvH">Home<kbd>H</kbd></button></div>
+<div id="tab"><button type="button" id="tabH">Home<kbd>H</kbd></button><button type="button" id="tabR">Start again</button></div>
 
 <canvas id="confetti" aria-hidden="true"></canvas>
 <div id="reh">Rehearsal</div>
@@ -315,7 +319,7 @@ body.pv.pv{cursor:default!important}
   <button id="bReh" type="button"><span>Rehearse</span><kbd>R</kbd></button>
   <button id="bMute" type="button"><span>Sound on</span><kbd>M</kbd></button>
   <button id="bFull" type="button">Full screen<kbd>F</kbd></button>
-  <button id="bHome" type="button">Games<kbd>H</kbd></button>
+  <button id="bHome" type="button">Home<kbd>H</kbd></button>
   <button id="bHide" type="button">Hide<kbd>C</kbd></button>
 </nav>
 <nav id="dbar" aria-label="Dumb Show controls">
@@ -332,7 +336,7 @@ body.pv.pv{cursor:default!important}
   <button data-k="r" type="button">Start again<kbd>R</kbd></button>
   <button data-k="m" type="button"><span></span><kbd>M</kbd></button>
   <button data-k="f" type="button">Full screen<kbd>F</kbd></button>
-  <button data-k="h" type="button">Games<kbd>H</kbd></button>
+  <button data-k="h" type="button">Home<kbd>H</kbd></button>
   <button data-k="c" type="button">Hide<kbd>C</kbd></button>
 </nav>
 <dialog id="dNames" aria-labelledby="dNh"><form method="dialog" autocomplete="off"><h2 id="dNh">Character names</h2><p class="note" style="margin:0">Optional. You can see and correct the names here. In the game, a name appears only after its round ends.</p><div class="g"></div><div class="row"><span class="sp"></span><button class="b" type="button" id="dNno">Cancel</button><button class="b p" type="submit">Save</button></div></form></dialog>
@@ -639,7 +643,7 @@ const under = () => { const x = (Math.PI - theta) / step + .5, i = Math.floor(x)
 /* --- one animation loop --- */
 let run = null, lastT = performance.now(), lastPeg = null, lastTick = 0, lastLive = 0, omega = 0;
 function frame(now) {
-  requestAnimationFrame(frame);
+  requestAnimationFrame(frame); tab(now);
   const dt = Math.min(.05, (now - lastT) / 1000); lastT = now;
   if (game !== "spin") { DS.frame(now); confetti(dt); return; }
   if (mode === "reveal" || !slices.length) { confetti(dt); return; }
@@ -962,7 +966,7 @@ const DS = (() => {
     if (see === "dCard") {
       const x = D.res[D.r], h = $("#dHead"); h.innerHTML = "";
       const w = D.win || lead(), words = ph === "result" ? (x.w === me() ? `${PTS} points to ${nm(me())}` : x.w === opp() ? `Bonus ${PTS} points to ${nm(opp())}` : "No points this round") : ph === "last" ? "All rounds are done" : ph === "final" ? (w ? `${w} wins!` : `It's a tie, ${score(0)} each!`) : "Score card";
-      const team = ph === "result" ? x.w : ph === "final" ? winTeam() : -1, b = el("p", "big" + (team === 0 || team === 1 ? " slot t" + team : ""), words); h.append(b); fit(b, team === 0 || team === 1 ? 64 : 86); rows();
+      const team = ph === "result" ? x.w : ph === "final" ? winTeam() : -1, b = el("p", "big" + (team === 0 || team === 1 ? " slot t" + team : ""), words); h.append(b); fit(b, team === 0 || team === 1 ? 60 : 86); rows();
     }
     if (ph === "final" && stage && !card) {
       const w = D.win || lead(), f = $("#dFinal"); f.className = ["", "fa", "fb", "fc"][stage] + " wt" + winTeam(); $("#dRace h2").textContent = "The final score";
@@ -1109,7 +1113,8 @@ const DS = (() => {
   }
   setInterval(() => { if (document.hidden && running) frame(performance.now()); }, 250);
   return {
-    frame, render, stir: stirD, hold, release, skip, finish,
+    frame, render, stir: stirD, hold, release, skip, finish, again,
+    ended: () => D.ph === "final" && !card && (stage === 3 ? 2 : stage ? 0 : 1),
     enter() { card = false; curtain(); show(false); render(); if (D.ph !== "setup") { wake(); } },
     leave() { if (running) { stop(); save(); } curtain(); clearInterval(bump); bump = 0; show(false); parts = []; sound(s => s.hush()); B.classList.remove("dsetup", "dfinal", "dpaused", "dlast", "dask", "dcardon"); },
     key(e) {
@@ -1147,14 +1152,28 @@ let pvT = 0; addEventListener("mousemove", e => { if (!pv || !(e.movementX || e.
 $("#pvJ").onclick = skip; $("#pvE").onclick = finish; $("#pvH").onclick = () => location.hash = "";
 document.querySelectorAll("#pv button").forEach(b => b.addEventListener("click", () => b.blur()));
 
+/* --- the way home from a winner or a result: a small tab that comes once the moment has settled, or at once when the mouse moves --- */
+let tabKey = "", tabAt = 0;
+function result() {      /* "" when there is no winner or result on the screen */
+  if (pv) return ""; if (game === "ds") return ["", "d1", "d2"][DS.ended() || 0];
+  return game !== "spin" ? "" : boarding() ? (over() ? "s1" : "s3") : mode === "reveal" ? "s2" : "";
+}
+function tab(now) {
+  const k = result(); if (k !== tabKey) { tabKey = k; tabAt = now + ({ d1: 1500, d2: 7000, s1: 3500, s2: 5000, s3: 1500 }[k] || 0); $("#tabR").hidden = !k.endsWith("1"); }
+  B.classList.toggle("tabon", !!k && now >= tabAt);
+}
+addEventListener("mousemove", e => { if (tabKey && (e.movementX || e.movementY)) tabAt = 0; });
+$("#tabH").onclick = () => location.hash = ""; $("#tabR").onclick = () => game === "ds" ? DS.again() : startAgain();
+document.querySelectorAll("#tab button").forEach(b => b.addEventListener("click", () => b.blur()));
+
 /* --- which game is on the screen. The address remembers it, so a refresh stays in the same game. --- */
 function route() {
   const h = location.hash, to = { "#raffle": "spin", "#raffle-preview": "spin", "#dumb-show": "ds", "#dumb-show-preview": "ds" }[h] || "home", p = to !== "home" && h.endsWith("preview"); if (to + p === view) return;
   if (game === "spin" && !(mode === "gate" || mode === "idle" || mode === "reveal" || (pv && mode === "spinning"))) { if (pv) setTimeout(route, 150); else location.hash = "#raffle"; return; }      /* never leave a spin half way */
   document.querySelectorAll("dialog[open]").forEach(d => d.close()); if (game === "ds") DS.leave(); if (game === "spin") { controls(false); parts = []; sound(s => s.hush()); }
   if (pv) endPreview(); if (p) startPreview(); view = to + p;
-  game = to; $("#stage").inert = to !== "spin"; B.classList.toggle("home", to === "home"); B.classList.toggle("ds", to === "ds"); document.title = (to === "ds" ? "Dumb Show" : "Raffle Draw") + (p ? " preview" : ""); $("#hEvent").textContent = S.event;
-  if (to === "ds") DS.enter(); if (to === "spin") { if (p) begin(); else { hold(20000); bar(); } }
+  const from = game; game = to; $("#stage").inert = to !== "spin"; B.classList.toggle("home", to === "home"); B.classList.toggle("ds", to === "ds"); document.title = (to === "ds" ? "Dumb Show" : "Raffle Draw") + (p ? " preview" : ""); $("#hEvent").textContent = S.event;
+  if (to === "ds") DS.enter(); if (to === "spin") { if (p || (from === "home" && mode === "gate" && over())) begin(); else { hold(20000); bar(); } }
 }
 for (const [b, h] of [["#gSpin", "raffle"], ["#gShow", "dumb-show"], ["#vSpin", "raffle-preview"], ["#vShow", "dumb-show-preview"]]) $(b).onclick = () => { if (b[1] === "v") startSound(); location.hash = h; };
 addEventListener("hashchange", route);
