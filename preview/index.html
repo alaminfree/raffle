@@ -950,7 +950,7 @@ const DS = (() => {
     $("#dRound").textContent = ph === "setup" ? S.event : ph === "last" || ph === "final" ? "Final score" : D.r >= 10 ? "Tie-break" : `Round ${D.r + 1} of 10`;
     teams.forEach((t, i) => {
       const [n, sc, tag] = t.children; n.textContent = nm(i); if (!bump) sc.textContent = score(i);
-      t.classList.toggle("on", ["ready", "act", "judge"].includes(ph) ? i === me() : ph === "chance" && i === opp()); tag.textContent = ph === "chance" ? "Bonus chance" : "Guessing"; fit(n, 74); if (parseFloat(n.style.fontSize) < 62 * u) fit(n, B.classList.contains("dcardon") ? 54 : 62, 2);
+      t.classList.toggle("on", ["ready", "act", "judge"].includes(ph) ? i === me() : ph === "chance" && i === opp()); tag.textContent = ph === "ready" ? "Acting" : "Guessing"; fit(n, 74); if (parseFloat(n.style.fontSize) < 62 * u) fit(n, B.classList.contains("dcardon") ? 54 : 62, 2);
     });
     if (see === "dTurn") { const b = $("#dTurn .big"); b.textContent = nm(me()); fit(b, 170, 2); $("#dTurn .say").textContent = "Your turn to guess! One of you acts without a word, and the team has 1 minute."; }
     if (see === "dAct") { const b = $("#dAct .big"); b.textContent = `${nm(me())} is guessing`; fit(b, 92); clock(); }
