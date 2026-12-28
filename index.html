@@ -43,7 +43,7 @@ body.cut,html:has(.cut){background:#000}
 #live{letter-spacing:-.02em}#for{font-size:calc(var(--u)*76);letter-spacing:-.03em;margin-bottom:calc(var(--u)*26);color:#FFB98C}#for:empty{display:none}#for small{display:block;font-size:.62em;letter-spacing:-.02em;margin-top:.22em;color:var(--mist);overflow:hidden;text-overflow:ellipsis}
 .spin #now{opacity:1}.spin #title{opacity:0}
 .cells{display:inline-flex}.cells i{font-style:normal;display:block;text-align:center;width:.64em}
-.cta{display:inline-block;border:calc(var(--u)*4) solid var(--navy);background:var(--orange);color:var(--navy);font-weight:800;border-radius:999px;cursor:pointer;box-shadow:calc(var(--u)*9) calc(var(--u)*9) 0 var(--navy);transition:transform .12s,box-shadow .12s}
+.cta{display:inline-block;white-space:nowrap;border:calc(var(--u)*4) solid var(--navy);background:var(--orange);color:var(--navy);font-weight:800;border-radius:999px;cursor:pointer;box-shadow:calc(var(--u)*9) calc(var(--u)*9) 0 var(--navy);transition:transform .12s,box-shadow .12s}
 .cta:hover{transform:translate(calc(var(--u)*3),calc(var(--u)*3));box-shadow:calc(var(--u)*6) calc(var(--u)*6) 0 var(--navy)}
 .cta:active{transform:translate(calc(var(--u)*9),calc(var(--u)*9));box-shadow:0 0 0 var(--navy)}
 #start{font-size:calc(var(--u)*44);padding:calc(var(--u)*24) calc(var(--u)*56) calc(var(--u)*26);margin-top:calc(var(--u)*52)}
@@ -415,7 +415,7 @@ function text() {
     const cw = (pz === null ? 48 : 48 + 92) * u + 28.5 * u * Math.max(...ws.map(x => x.n.length)), per = Math.max(1, Math.floor((w + (mid ? 58 : 148) * u) / (cw * .9 + 18 * u)));
     ws.slice(-Math.min(mid ? per * 2 : per, 6)).reverse().forEach(x => { const d = document.createElement("div"); d.className = "chip"; if (x.p) { const b = document.createElement("b"); b.textContent = Core.ord(x.p); d.append(b); } d.append(x.n); c.append(d); });
   }
-  $("#start").textContent = parked ? "Start the rehearsal" : done ? "Show the results" : S.log.length ? "Continue the draw" : "Start the draw";
+  $("#start").textContent = parked ? "Rehearse" : done ? "Show the results" : S.log.length ? "Continue" : "Start the draw";
 }
 
 /* --- wheel drawing: painted once per change, then only rotated --- */
