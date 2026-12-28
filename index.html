@@ -72,14 +72,14 @@ body.gate.hold{cursor:none}
 #digits{position:absolute;left:0;top:0;height:100%;width:calc(var(--k)*1430);display:grid;place-items:center;color:var(--blue);font-weight:800;line-height:1;letter-spacing:0}
 #digits i{will-change:transform}
 #stub{position:absolute;right:0;top:0;height:100%;width:calc(var(--k)*270);display:grid;place-items:center;color:var(--navy)}
-#stub div{transform:rotate(-90deg);white-space:nowrap;text-align:center;font-weight:800;font-size:calc(var(--k)*82);line-height:1.05;letter-spacing:-.03em}
+#stub div{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-90deg);width:max-content;white-space:nowrap;text-align:center;font-weight:800;font-size:calc(var(--k)*82);line-height:1.05;letter-spacing:-.03em}
 #stub small{display:block;font-size:calc(var(--k)*34);font-weight:700;letter-spacing:-.01em;margin-top:calc(var(--k)*14)}
 #confetti{width:100%;height:100%;pointer-events:none}
 /* squarer walls such as 10 x 7 ft: the stub tears off below, so the digits use the full width */
 #ticket .square{display:none}.sq #ticket .wide{display:none}.sq #ticket .square{display:block}
 .sq #card{height:calc(var(--k)*1010);margin-top:calc(var(--k)*-515)}.sq #ticket{height:calc(var(--k)*860)}
 .sq #digits{width:100%;height:calc(var(--k)*610)}
-.sq #stub{width:100%;height:calc(var(--k)*250);top:auto;bottom:0}.sq #stub div{transform:none;display:flex;align-items:baseline;gap:calc(var(--k)*52);font-size:calc(var(--k)*124)}.sq #stub small{font-size:calc(var(--k)*70);margin:0}
+.sq #stub{width:100%;height:calc(var(--k)*250);top:auto;bottom:0}.sq #stub div{transform:translate(-50%,-50%);display:flex;align-items:baseline;gap:calc(var(--k)*52);font-size:calc(var(--k)*124)}.sq #stub small{font-size:calc(var(--k)*70);margin:0}
 .mid #hint{font-size:calc(var(--u)*32);line-height:1.35}.mid #foot #start{margin:0 0 calc(var(--u)*40);align-self:flex-start}.mid #foot h2{font-size:calc(var(--u)*38)}.mid #chips{flex-wrap:wrap}
 
 
@@ -512,7 +512,7 @@ function reveal(w, pz) {
   mode = "busy"; const sq = B.classList.contains("sq"), n = wins().length, d = $("#digits"); d.innerHTML = '<div class="cells"></div>'; const row = d.firstChild; cells(row, w);
   $("#stub span").textContent = pz ? named(pz) || S.draw || S.event : "Winner " + n; $("#stub small").textContent = pz && S.draw ? S.event : S.draw || S.event;
   const k = parseFloat(document.documentElement.style.getPropertyValue("--k")); row.style.fontSize = "100px"; row.style.fontSize = Math.min((sq ? 560 : 480) * k, 100 * (sq ? 1540 : 1290) * k / Math.max(1, row.offsetWidth)) + "px";
-  const sw = $("#stub div"); sw.style.zoom = 1; const over = sw.offsetWidth / ((sq ? 1560 : 560) * k); if (over > 1) sw.style.zoom = 1 / over;
+  const sw = $("#stub div"), size = (sq ? 124 : 82) * k, small = $("#stub small"); sw.style.fontSize = small.style.fontSize = ""; const over = sw.offsetWidth / ((sq ? 1560 : 560) * k); if (over > 1) { sw.style.fontSize = size / over + "px"; small.style.fontSize = (sq ? 70 : 34) * k / (sq ? over : 1) + "px"; }
   rev.style.visibility = "visible"; rev.style.clipPath = wedge(.01, 1); rev.classList.add("show");
   const ds = [...row.children], gap = Math.min(.15, .6 / Math.max(1, ds.length - 1)), t0 = .62, hits = ds.map((_, i) => t0 + i * gap), last = hits[hits.length - 1];
   const an = (el, kf, o) => el.animate(kf, { fill: "both", ...o });
