@@ -190,7 +190,7 @@ body.home{cursor:default!important}body.ds{cursor:none!important}body.ds:is(.dct
 #dCard{flex-direction:column;gap:calc(var(--u)*24)}
 .dcardon .team{height:calc(var(--u)*158)}.dcardon .team .sc{font-size:calc(var(--u)*138)}
 #dCard{gap:calc(var(--u)*20)!important}
-#dHead{flex:none;height:calc(var(--u)*92);display:flex;align-items:center;font-weight:800}#dHead:empty{display:none}#dHead .big{width:100%}#dHead .slot{border:calc(var(--u)*5) solid var(--navy);border-radius:calc(var(--u)*22);box-shadow:calc(var(--u)*7) calc(var(--u)*7) 0 var(--navy);padding:calc(var(--u)*2) calc(var(--u)*28) calc(var(--u)*8);white-space:nowrap}
+#dHead{flex:none;height:calc(var(--u)*98);display:flex;align-items:center;font-weight:800}#dHead:empty{display:none}#dHead .big{width:100%}#dHead .slot{border:calc(var(--u)*5) solid var(--navy);border-radius:calc(var(--u)*22);box-shadow:calc(var(--u)*7) calc(var(--u)*7) 0 var(--navy);padding:calc(var(--u)*2) calc(var(--u)*28) calc(var(--u)*8);white-space:nowrap}
 #dRows{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*7) calc(var(--u)*40)}
 .rw{display:flex;align-items:center;justify-content:flex-end;gap:calc(var(--u)*18);min-width:0;min-height:0;background:var(--deep);border-radius:calc(var(--u)*12);overflow:hidden;font-size:calc(var(--u)*36*var(--f,1));font-weight:700;padding-right:calc(var(--u)*38)}
 .rw>b{align-self:stretch;width:calc(var(--u)*74);display:grid;place-items:center;font-weight:800;line-height:1;flex:none}
@@ -233,14 +233,14 @@ body.home{cursor:default!important}body.ds{cursor:none!important}body.ds:is(.dct
 
 #dbar{position:fixed;left:50%;bottom:16px;transform:translate(-50%,0);display:none;gap:4px;padding:6px;background:var(--navy);border-radius:14px;font-size:15px;font-weight:700;max-width:calc(100vw - 16px);width:max-content;flex-wrap:wrap;justify-content:center;z-index:5;font-family:Manrope,AnekB,"Nirmala UI",sans-serif;cursor:default}
 .ds.dctl #dbar{display:flex}#dbar button[hidden]{display:none}
-#dNames .g{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px}#dNames input,#dWin input[type=text]{font-family:Manrope,AnekB,"Nirmala UI",sans-serif}#dNames input.hush{-webkit-text-security:disc;text-security:disc}
+#dNames .g{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px}#dNames input,#dWin input[type=text]{font-family:Manrope,AnekB,"Nirmala UI",sans-serif}
 #dWin .opts label{font-family:Manrope,AnekB,"Nirmala UI",sans-serif}
 @media(max-width:560px){#dNames .g{grid-template-columns:1fr}#dbar kbd{display:none}}
 
 /* preview: a clearly marked run that never saves anything */
-.pvb{position:absolute;right:calc(var(--u)*30);bottom:calc(var(--u)*30);z-index:2;background:#fff;color:var(--navy);border:calc(var(--u)*5) solid var(--navy);border-radius:99px;font-weight:700;font-size:calc(var(--u)*38);line-height:1;padding:calc(var(--u)*18) calc(var(--u)*34) calc(var(--u)*22);cursor:pointer}.pvb:hover{background:var(--mist)}
-#pv{position:absolute;z-index:6;top:0;left:50%;transform:translateX(-50%);display:none;align-items:center;gap:calc(var(--u)*10);white-space:nowrap;background:#fff;color:var(--navy);border:solid var(--navy);border-width:0 calc(var(--u)*4) calc(var(--u)*4);border-radius:0 0 calc(var(--u)*20) calc(var(--u)*20);padding:calc(var(--u)*8) calc(var(--u)*10) calc(var(--u)*10) calc(var(--u)*22);font-size:calc(var(--u)*28);line-height:1}
-.pv #pv{display:flex}#pv b{font-weight:800;margin-right:calc(var(--u)*8)}#pv button{border:0;border-radius:calc(var(--u)*12);background:var(--orange);color:var(--navy);font-weight:700;padding:calc(var(--u)*10) calc(var(--u)*16) calc(var(--u)*13);cursor:pointer}#pv button:hover{background:var(--amber)}#pv kbd{font:inherit;font-weight:800;opacity:.6;margin-left:calc(var(--u)*8)}
+.pvb{position:absolute;right:calc(var(--u)*28);bottom:calc(var(--u)*28);z-index:2;background:#fff;color:var(--navy);border:calc(var(--u)*6) solid var(--navy);border-radius:99px;box-shadow:calc(var(--u)*6) calc(var(--u)*6) 0 var(--navy);font-weight:800;font-size:calc(var(--u)*56);line-height:1;padding:calc(var(--u)*20) calc(var(--u)*44) calc(var(--u)*27);cursor:pointer}.pvb:hover{background:var(--amber)}
+#pv{position:absolute;z-index:6;top:0;left:50%;transform:translateX(-50%);display:none;align-items:center;gap:calc(var(--k)*10);white-space:nowrap;--k:calc(var(--u)*1);background:#fff;color:var(--navy);border:solid var(--navy);border-width:0 calc(var(--u)*4) calc(var(--u)*4);border-radius:0 0 calc(var(--u)*20) calc(var(--u)*20);padding:calc(var(--k)*8) calc(var(--k)*10) calc(var(--k)*10);font-size:calc(var(--k)*28);line-height:1}
+.pv #pv{display:flex}.pvbig #pv{--k:calc(var(--u)*1.9)}#pv b{font-weight:800;margin:0 calc(var(--k)*8)}.pvbig #pv b{display:none}#pv button{border:0;border-radius:calc(var(--k)*12);background:var(--orange);color:var(--navy);font-weight:700;padding:calc(var(--k)*10) calc(var(--k)*16) calc(var(--k)*13);cursor:pointer}#pv button:hover{background:var(--amber)}#pv kbd{font:inherit;font-weight:800;opacity:.7;margin-left:calc(var(--k)*8)}#pvH{background:var(--mist)!important}
 body.pv.pv{cursor:default!important}
 
 </style>
@@ -335,7 +335,7 @@ body.pv.pv{cursor:default!important}
   <button data-k="h" type="button">Games<kbd>H</kbd></button>
   <button data-k="c" type="button">Hide<kbd>C</kbd></button>
 </nav>
-<dialog id="dNames" aria-labelledby="dNh"><form method="dialog" autocomplete="off"><h2 id="dNh">Character names</h2><p class="note" style="margin:0">Optional. What you type shows as dots, and a name appears on the score card only after its round ends.</p><div class="g"></div><div class="row"><span class="sp"></span><button class="b" type="button" id="dNno">Cancel</button><button class="b p" type="submit">Save</button></div></form></dialog>
+<dialog id="dNames" aria-labelledby="dNh"><form method="dialog" autocomplete="off"><h2 id="dNh">Character names</h2><p class="note" style="margin:0">Optional. You can see and correct the names here. In the game, a name appears only after its round ends.</p><div class="g"></div><div class="row"><span class="sp"></span><button class="b" type="button" id="dNno">Cancel</button><button class="b p" type="submit">Save</button></div></form></dialog>
 <dialog id="dWin" aria-labelledby="dWh"><form method="dialog" autocomplete="off"><h2 id="dWh">Winner's name</h2><div class="opts"></div><div><label for="dWn">Name to show on the screen</label><input type="text" id="dWn" maxlength="40" spellcheck="false"></div><div class="row"><span class="sp"></span><button class="b" type="button" id="dWno">Cancel</button><button class="b p" type="submit">Show the winner</button></div></form></dialog>
 
 <div id="toast" role="status"></div>
@@ -895,7 +895,7 @@ const DS = (() => {
 
   /* one line if it fits, then up to the given number of lines, then smaller */
   function fit(e, max, lines = 1) {
-    let f = max; for (let i = 0; i < 40; i++) { e.style.fontSize = f * u + "px"; const lh = parseFloat(getComputedStyle(e).lineHeight) || f * u * 1.12; if (e.scrollWidth <= e.clientWidth + 1 && e.offsetHeight <= lh * lines + 2) break; f *= .94; }
+    let f = max; for (let i = 0; i < 40; i++) { e.style.fontSize = f * u + "px"; const c = getComputedStyle(e), px = k => parseFloat(c[k]) || 0, lh = px("lineHeight") || f * u * 1.12; if (e.scrollWidth <= e.clientWidth + 1 && e.offsetHeight - px("paddingTop") - px("paddingBottom") - px("borderTopWidth") - px("borderBottomWidth") <= lh * lines + 2) break; f *= .94; }
   }
 
   /* as large as the wall allows, on the most even break into up to three lines */
@@ -962,7 +962,7 @@ const DS = (() => {
     if (see === "dCard") {
       const x = D.res[D.r], h = $("#dHead"); h.innerHTML = "";
       const w = D.win || lead(), words = ph === "result" ? (x.w === me() ? `${PTS} points to ${nm(me())}` : x.w === opp() ? `Bonus ${PTS} points to ${nm(opp())}` : "No points this round") : ph === "last" ? "All rounds are done" : ph === "final" ? (w ? `${w} wins!` : `It's a tie, ${score(0)} each!`) : "Score card";
-      const team = ph === "result" ? x.w : ph === "final" ? winTeam() : -1, b = el("p", "big" + (team === 0 || team === 1 ? " slot t" + team : ""), words); h.append(b); fit(b, team >= 0 ? 74 : 92); rows();
+      const team = ph === "result" ? x.w : ph === "final" ? winTeam() : -1, b = el("p", "big" + (team === 0 || team === 1 ? " slot t" + team : ""), words); h.append(b); fit(b, team === 0 || team === 1 ? 64 : 86); rows();
     }
     if (ph === "final" && stage && !card) {
       const w = D.win || lead(), f = $("#dFinal"); f.className = ["", "fa", "fb", "fc"][stage] + " wt" + winTeam(); $("#dRace h2").textContent = "The final score";
@@ -1050,7 +1050,7 @@ const DS = (() => {
   /* --- character names and the winner's name --- */
   function names() {
     if (running) return; const g = $("#dNames .g"); g.innerHTML = ""; const a = $("#dA").value.trim(), b = $("#dB").value.trim(), t = D.ph === "setup" ? [a || "Orange Team", b || "Blue Team"] : [nm(0), nm(1)];
-    for (let i = 0; i < D.total; i++) { const d = el("div"), l = el("label", "", `Round ${i + 1}, ${t[turn(i)]}`), n = el("input", D.res[i] ? "" : "hush"); n.type = "text"; n.maxLength = 40; n.id = l.htmlFor = "dn" + i; n.autocomplete = "off"; n.spellcheck = false; n.value = D.names[i] || ""; d.append(l, n); g.append(d); }
+    for (let i = 0; i < D.total; i++) { const d = el("div"), l = el("label", "", `Round ${i + 1}, ${t[turn(i)]}`), n = el("input"); n.type = "text"; n.maxLength = 40; n.id = l.htmlFor = "dn" + i; n.autocomplete = "off"; n.spellcheck = false; n.value = D.names[i] || ""; d.append(l, n); g.append(d); }
     document.activeElement?.blur(); $("#dNames").showModal(); $("#dNames").scrollTop = 0; $("#dn" + D.r).focus();
   }
   $("#dNno").onclick = () => $("#dNames").close();
@@ -1129,7 +1129,7 @@ function clean() {      /* the wheel back on its start screen, whatever it was d
   B.classList.remove("boarding", "fin", "grand", "spin", "hold"); B.classList.add("gate"); layout(); rebuild(); bar();
 }
 function startPreview() { held = { S, parked }; S = { ...JSON.parse(JSON.stringify(S)), log: [] }; parked = null; pv = true; B.classList.add("pv"); B.classList.remove("reh"); DS.hold(); clean(); }
-function endPreview() { S = held.S; parked = held.parked; held = null; pv = false; B.classList.remove("pv"); B.classList.toggle("reh", !!parked); DS.release(); snd?.mute(S.mute); clean(); }
+function endPreview() { S = held.S; parked = held.parked; held = null; pv = false; B.classList.remove("pv", "pvbig"); B.classList.toggle("reh", !!parked); DS.release(); snd?.mute(S.mute); clean(); }
 function skip() {
   if (!pv || document.querySelector("dialog[open]")) return; if (game === "ds") return DS.skip();
   const rush = () => { if (mode === "spinning") { sound(s => s.hush()); run.t0 = Math.min(run.t0, performance.now() - (run.T - .6) * 1000); } };
@@ -1143,6 +1143,7 @@ function finish() {
   for (let n = 0; n < (S.prizes || 3); n++) { const w = Core.draw(S); if (w === null) break; S.log.push({ n: w, t: "win", p: Core.prize(S) || 0 }); }
   const f = () => { B.classList.remove("boarding"); rebuild(); lockUntil = 0; board(true); if (!calm.matches) burst(); }; sound(s => { s.hush(); s.good(); }); mode === "reveal" ? closeReveal(f) : f();
 }
+let pvT = 0; addEventListener("mousemove", e => { if (!pv || !(e.movementX || e.movementY)) return; B.classList.add("pvbig"); clearTimeout(pvT); pvT = setTimeout(() => B.classList.remove("pvbig"), 5000); });      /* the mouse brings up large buttons at any moment of a preview */
 $("#pvJ").onclick = skip; $("#pvE").onclick = finish; $("#pvH").onclick = () => location.hash = "";
 document.querySelectorAll("#pv button").forEach(b => b.addEventListener("click", () => b.blur()));
 
