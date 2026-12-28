@@ -242,7 +242,7 @@ body.home{cursor:default!important}body.ds{cursor:none!important}body.ds:is(.dct
 @media(max-width:560px){#dNames .g{grid-template-columns:1fr}#dbar kbd{display:none}}
 
 /* preview: a clearly marked run that never saves anything */
-.pvb{position:absolute;right:calc(var(--u)*28);bottom:calc(var(--u)*28);z-index:2;background:#fff;color:var(--navy);border:calc(var(--u)*6) solid var(--navy);border-radius:99px;box-shadow:calc(var(--u)*6) calc(var(--u)*6) 0 var(--navy);font-weight:800;font-size:calc(var(--u)*56);line-height:1;padding:calc(var(--u)*20) calc(var(--u)*44) calc(var(--u)*27);cursor:pointer}.pvb:hover{background:var(--amber)}
+.pvb{position:absolute;right:calc(var(--u)*28);bottom:calc(var(--u)*28);z-index:2;background:#fff;color:var(--navy);border:calc(var(--u)*6) solid var(--navy);border-radius:99px;box-shadow:calc(var(--u)*6) calc(var(--u)*6) 0 var(--navy);font-weight:800;font-size:calc(var(--u)*56);line-height:1;padding:calc(var(--u)*20) calc(var(--u)*44) calc(var(--u)*27);cursor:pointer}.pvb:hover{background:var(--amber)}.pvb.up{bottom:calc(var(--u)*156)}.pvb[hidden]{display:none}
 #pv{position:absolute;z-index:6;top:0;left:50%;transform:translateX(-50%);display:none;align-items:center;gap:calc(var(--k)*10);white-space:nowrap;--k:calc(var(--u)*1);background:#fff;color:var(--navy);border:solid var(--navy);border-width:0 calc(var(--u)*4) calc(var(--u)*4);border-radius:0 0 calc(var(--u)*20) calc(var(--u)*20);padding:calc(var(--k)*8) calc(var(--k)*10) calc(var(--k)*10);font-size:calc(var(--k)*28);line-height:1}
 .pv #pv{display:flex}.pvbig #pv{--k:calc(var(--u)*1.9)}#pv b{font-weight:800;margin:0 calc(var(--k)*8)}.pvbig #pv b{display:none}#pv button{border:0;border-radius:calc(var(--k)*12);background:var(--orange);color:var(--navy);font-weight:700;padding:calc(var(--k)*10) calc(var(--k)*16) calc(var(--k)*13);cursor:pointer}#pv button:hover{background:var(--amber)}#pv kbd{font:inherit;font-weight:800;opacity:.7;margin-left:calc(var(--k)*8)}#pvH{background:var(--mist)!important}
 #tab{position:absolute;z-index:6;top:0;left:50%;transform:translate(-50%,-110%);visibility:hidden;display:flex;gap:calc(var(--u)*12);white-space:nowrap;background:#fff;border:solid var(--navy);border-width:0 calc(var(--u)*4) calc(var(--u)*4);border-radius:0 0 calc(var(--u)*20) calc(var(--u)*20);padding:calc(var(--u)*9) calc(var(--u)*12) calc(var(--u)*12);font-size:calc(var(--u)*32);line-height:1;transition:transform .35s,visibility .35s}
@@ -287,7 +287,7 @@ body.pv.pv{cursor:default!important}
   <div class="top"><svg viewBox="0 0 788 108" role="img" aria-label="onelittleweb"><use href="#globe" fill="url(#gg)"/><use href="#word" fill="#fff"/></svg><p id="hEvent"></p></div>
   <div id="games">
     <div><button id="gSpin" class="card" type="button"><b>Raffle Draw</b><span class="mini" aria-hidden="true"></span><span class="hubm" aria-hidden="true"><svg viewBox="0 0 126 108"><use href="#globe" fill="url(#gh)"/></svg></span></button><button id="vSpin" class="pvb" type="button" aria-label="Preview the raffle draw">Preview</button></div>
-    <div><button id="gShow" class="card" type="button"><b>Dumb Show</b><svg class="fig" viewBox="0 0 120 150" aria-hidden="true"><path/><circle r="14"/></svg></button><button id="vShow" class="pvb" type="button" aria-label="Preview Dumb Show">Preview</button></div>
+    <div><button id="gShow" class="card" type="button"><b>Dumb Show</b><svg class="fig" viewBox="0 0 120 150" aria-hidden="true"><path/><circle r="14"/></svg></button><button id="nShow" class="pvb up" type="button" hidden>New game</button><button id="vShow" class="pvb" type="button" aria-label="Preview Dumb Show">Preview</button></div>
   </div>
 </section>
 <section id="ds" aria-label="Dumb Show">
@@ -339,7 +339,7 @@ body.pv.pv{cursor:default!important}
   <button data-k="k" type="button"><span></span><kbd>K</kbd></button>
   <button data-k="a" type="button">Character names<kbd>A</kbd></button>
   <button data-k="p" type="button">Team colors<kbd>P</kbd></button>
-  <button data-k="r" type="button">Start again<kbd>R</kbd></button>
+  <button data-k="r" type="button">New game<kbd>R</kbd></button>
   <button data-k="m" type="button"><span></span><kbd>M</kbd></button>
   <button data-k="f" type="button">Full screen<kbd>F</kbd></button>
   <button data-k="h" type="button">Home<kbd>H</kbd></button>
@@ -348,6 +348,7 @@ body.pv.pv{cursor:default!important}
 <dialog id="dNames" aria-labelledby="dNh"><form method="dialog" autocomplete="off"><h2 id="dNh">Character names</h2><p class="note" style="margin:0">Optional. You can see and correct the names here. In the game, a name appears only after its round ends.</p><div class="g"></div><div class="row"><span class="sp"></span><button class="b" type="button" id="dNno">Cancel</button><button class="b p" type="submit">Save</button></div></form></dialog>
 <dialog id="dWin" aria-labelledby="dWh"><form method="dialog" autocomplete="off"><h2 id="dWh">Winner's name</h2><div class="opts"></div><div><label for="dWn">Name to show on the screen</label><input type="text" id="dWn" maxlength="40" spellcheck="false"></div><div class="row"><span class="sp"></span><button class="b" type="button" id="dWno">Cancel</button><button class="b p" type="submit">Show the winner</button></div></form></dialog>
 <dialog id="dCols" aria-labelledby="dCh"><form method="dialog" autocomplete="off"><h2 id="dCh">Team colors</h2><div><b id="dCl0"></b><div class="sws" id="dC0"></div></div><div><b id="dCl1"></b><div class="sws" id="dC1"></div></div><p id="dCe" class="note bad" role="alert" style="margin:0"></p><div class="row"><span class="sp"></span><button class="b p" type="submit">Done</button></div></form></dialog>
+<dialog id="dAgain" aria-labelledby="dAgH"><form method="dialog" autocomplete="off"><h2 id="dAgH">Start a new game?</h2><p id="dAgT" style="margin:0"></p><div class="row"><button class="b" type="button" id="dAgC">Cancel</button><span class="sp"></span><button class="b" type="button" id="dAgN">New characters</button><button class="b p" type="button" id="dAgS">Same characters</button></div></form></dialog>
 
 <div id="toast" role="status"></div>
 
@@ -1084,7 +1085,13 @@ const DS = (() => {
   }
   function tieBreak() { snap(); D.total += 2; D.r++; D.why = ""; D.win = ""; D.left = MIN; sound(s => { s.hush(); s.go(); }); to("ready"); }
   function undo() { const h = D.hist.pop(); if (!h) return; running = false; Object.assign(D, h); sound(s => { s.hush(); s.swish(); }); to(h.ph, 500); }
-  function again() { if (running) pause(); ask("Start a new game?", "The scores, rounds and character names are cleared. The team names stay. It can't be undone.", "Start again", () => { const t = D.teams, c = D.cols; D = blank(); D.teams = t; D.cols = c; running = false; sound(s => s.hush()); to("setup"); }); }
+  /* a new game keeps the team names and colors, and the character names too if they want the same ones in the same order */
+  function again() {
+    if (running) pause(); const has = D.names.some(Boolean); $("#dAgS").hidden = !has; $("#dAgN").textContent = has ? "New characters" : "Start again"; $("#dAgN").classList.toggle("p", !has); $("#dAgT").textContent = "The scores and rounds are cleared. The team names and colors stay. It can't be undone." + (has ? " Do you want the same characters in the same order, or new ones?" : "");
+    document.activeElement?.blur(); $("#dAgain").showModal(); $("#dAgC").focus();
+  }
+  function fresh2(same) { const { teams: t, cols: c, names: n } = D; D = blank(); D.teams = t; D.cols = c; if (same) D.names = n; running = false; $("#dAgain").close(); sound(s => { s.hush(); if (same) s.chime(); }); to(same ? "ready" : "setup"); }
+  $("#dAgC").onclick = () => $("#dAgain").close(); $("#dAgS").onclick = () => fresh2(true); $("#dAgN").onclick = () => fresh2(false);
   function main() {
     if (card) { card = false; return render(); }
     ({ ready: start, act: pause, judge: carryOn, result: next, last: () => reveal(), final: () => stage === 3 && scene(0) })[D.ph]?.();
@@ -1098,7 +1105,7 @@ const DS = (() => {
   }
   function colors() { if (running || D.ph === "setup" || (D.ph === "final" && stage)) return; $("#dCe").textContent = ""; document.activeElement?.blur(); $("#dCols").showModal(); pickers(); }
   $("#dNno").onclick = () => $("#dNames").close();
-  $("#dNames form").addEventListener("submit", () => { D.names = [...document.querySelectorAll("#dNames input")].map(e => e.value.trim()); save(); $("#dNames").close(); render(); });
+  $("#dNames form").addEventListener("submit", () => { const v = [...document.querySelectorAll("#dNames input")].map(e => e.value.trim()); D.names = [...v, ...D.names.slice(v.length)]; save(); $("#dNames").close(); render(); });
   function winner() {
     const o = $("#dWin .opts"), t = $("#dWn"); o.innerHTML = ""; t.value = D.win || lead();
     for (const i of [0, 1]) { const l = el("label"), r = el("input"); r.type = "radio"; r.name = "dw"; r.checked = t.value === nm(i); r.onchange = () => t.value = nm(i); l.append(r, `${nm(i)}, ${score(i)} points`); o.append(l); }
@@ -1154,7 +1161,7 @@ const DS = (() => {
   setInterval(() => { if (document.hidden && running) frame(performance.now()); }, 250);
   return {
     frame, render, stir: stirD, hold, release, skip, finish, again,
-    tieBreak, tied: () => D.ph === "final" && !D.win && tied(),
+    saved: () => D.ph !== "setup" && D.hist.length > 0, tieBreak, tied: () => D.ph === "final" && !D.win && tied(),
     ended: () => D.ph === "final" && !card && (stage === 3 ? 2 : stage ? 0 : 1),
     enter() { card = false; curtain(); show(false); render(); if (D.ph !== "setup") { wake(); } },
     leave() { if (running) { stop(); save(); } curtain(); clearInterval(bump); bump = 0; show(false); parts = []; sound(s => s.hush()); B.classList.remove("dsetup", "dfinal", "dpaused", "dlast", "dask", "dcardon"); },
@@ -1200,7 +1207,7 @@ function result() {      /* "" when there is no winner or result on the screen *
   return game !== "spin" ? "" : boarding() ? (over() ? "s1" : "s3") : mode === "reveal" ? "s2" : "";
 }
 function tab(now) {
-  const k = result(); if (k !== tabKey) { tabKey = k; tabAt = now + ({ d1: 1500, d2: 7000, s1: 3500, s2: 5000, s3: 1500 }[k] || 0); $("#tabR").hidden = !k.endsWith("1"); }
+  const k = result(); if (k !== tabKey) { tabKey = k; tabAt = now + ({ d1: 1500, d2: 7000, s1: 3500, s2: 5000, s3: 1500 }[k] || 0); $("#tabR").hidden = !k.endsWith("1"); $("#tabR").textContent = game === "ds" ? "New game" : "Start again"; }
   const tie = game === "ds" && DS.tied(); $("#tabT").hidden = !tie; $("#pvT").hidden = !(pv && tie && DS.ended());
   B.classList.toggle("tabon", !!k && now >= tabAt);
 }
@@ -1215,9 +1222,11 @@ function route() {
   document.querySelectorAll("dialog[open]").forEach(d => d.close()); if (game === "ds") DS.leave(); if (game === "spin") { controls(false); parts = []; sound(s => s.hush()); }
   if (pv) endPreview(); if (p) startPreview(); view = to + p;
   const from = game; game = to; $("#stage").inert = to !== "spin"; B.classList.toggle("home", to === "home"); B.classList.toggle("ds", to === "ds"); document.title = (to === "ds" ? "Dumb Show" : "Raffle Draw") + (p ? " preview" : ""); $("#hEvent").textContent = S.event;
+  $("#nShow").hidden = !DS.saved();
   if (to === "ds") DS.enter(); if (to === "spin") { if (p || (from === "home" && mode === "gate" && over())) begin(); else { hold(20000); bar(); } }
 }
 for (const [b, h] of [["#gSpin", "raffle"], ["#gShow", "dumb-show"], ["#vSpin", "raffle-preview"], ["#vShow", "dumb-show-preview"]]) $(b).onclick = () => { if (b[1] === "v") startSound(); location.hash = h; };
+$("#nShow").onclick = () => { startSound(); location.hash = "dumb-show"; route(); DS.again(); };
 addEventListener("hashchange", route);
 
 /* --- go --- */
