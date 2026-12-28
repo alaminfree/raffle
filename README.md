@@ -1,6 +1,6 @@
 # Raffle draw and Dumb Show
 
-Two full-screen games for an event screen. The first screen offers both: click one, or press **1** or **2**. The mouse pointer and the controls hide by themselves. **C** shows or hides the controls, **F** is full screen, **M** is sound and **H** goes back to the two games.
+Two full-screen games for an event screen. The first screen offers both: click one, or press **1** or **2**. The mouse pointer and the controls hide by themselves. **C** shows or hides the controls, **F** is full screen, **M** is sound and **H** goes home to the two games. The winner and result screens also show a Home button.
 
 ## Raffle draw
 
@@ -14,23 +14,23 @@ Two full-screen games for an event screen. The first screen offers both: click o
 
 ## Dumb Show
 
-Two teams take turns for 10 rounds. A right guess within 1 minute is 10 points. If the team gives up or runs out of time, the other team can guess for the same 10 points.
+Two teams take turns for 10 rounds. One member acts without a word and their own team guesses within 1 minute. A right guess is 10 points. If the guess is wrong, the time runs out or the team gives up, nobody loses points and the other team can guess for a bonus 10.
 
-- **Space**: start the minute, pause it, go on to the next round, show the winner
-- **Y**: right answer
+- **Space**: start the minute, stop the clock and ask, go on to the next round, show the winner
+- **Y** or **right arrow**: right
+- **N** or **left arrow**: wrong
 - **S**: surrender
-- **O**: the other team got it
-- **X**: nobody got it
 - **U**: undo
-- **N**: character names (optional, typed as dots)
+- **A**: character names (optional, shown on the score card only after their round)
 - **K**: score card
 - **W**: pick or type the winner's name, after the last round
 - **T**: tie-break, one more round each
+- **G**: play the finale again
 - **R**: start again, after a confirmation
 
 ## Preview
 
-Each game has a **Preview** button on the first screen. It is marked on the screen and never saves anything. **J** skips ahead, **E** goes straight to the result and **H** leaves.
+Each game has a **Preview** button on the first screen. It is marked on the screen and never saves anything. **J** skips ahead, **E** goes straight to the result and **H** goes home. Move the mouse for larger buttons.
 
 Winners and scores are saved only in the browser that runs the game. The page works offline once it has loaded.
 
