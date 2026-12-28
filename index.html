@@ -148,8 +148,8 @@ body.home{cursor:default!important}body.ds{cursor:none!important}body.ds:is(.dct
 .top{display:flex;justify-content:space-between;align-items:center;gap:calc(var(--u)*40);flex:none;height:calc(var(--u)*70)}
 .top svg{height:calc(var(--u)*58);overflow:visible;flex:none}.top p{font-weight:700;font-size:calc(var(--u)*46);line-height:1;letter-spacing:-.02em;white-space:nowrap}
 #games{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*44)}
-#games button{position:relative;overflow:hidden;text-align:left;padding:calc(var(--u)*44) calc(var(--u)*48);border:calc(var(--u)*6) solid var(--navy);border-radius:calc(var(--u)*40);box-shadow:calc(var(--u)*12) calc(var(--u)*12) 0 var(--navy);cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;transition:transform .12s,box-shadow .12s}
-#games button:hover{transform:translate(calc(var(--u)*4),calc(var(--u)*4));box-shadow:calc(var(--u)*8) calc(var(--u)*8) 0 var(--navy)}
+#games>div{position:relative;display:grid;min-height:0}#games .card{position:relative;overflow:hidden;text-align:left;padding:calc(var(--u)*44) calc(var(--u)*48);border:calc(var(--u)*6) solid var(--navy);border-radius:calc(var(--u)*40);box-shadow:calc(var(--u)*12) calc(var(--u)*12) 0 var(--navy);cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;transition:transform .12s,box-shadow .12s}
+#games .card:hover{transform:translate(calc(var(--u)*4),calc(var(--u)*4));box-shadow:calc(var(--u)*8) calc(var(--u)*8) 0 var(--navy)}
 #games b{position:relative;z-index:1;white-space:nowrap;font-weight:800;font-size:calc(var(--u)*104);line-height:1;letter-spacing:-.04em}
 #gSpin{background:#fff;color:var(--blue)}#gShow{background:var(--orange);color:var(--navy)}
 .mini{position:absolute;left:50%;top:calc(var(--u)*250);width:calc(var(--u)*760);height:calc(var(--u)*760);margin-left:calc(var(--u)*-380);border-radius:50%;border:calc(var(--u)*22) solid var(--navy);background:conic-gradient(var(--orange) 0 8.333%,var(--blue) 0 16.667%,var(--navy) 0 25%,var(--orange) 0 33.333%,var(--blue) 0 41.667%,var(--navy) 0 50%,var(--orange) 0 58.333%,var(--blue) 0 66.667%,var(--navy) 0 75%,var(--orange) 0 83.333%,var(--blue) 0 91.667%,var(--navy) 0);animation:turn 40s linear infinite}
@@ -217,6 +217,12 @@ body.home{cursor:default!important}body.ds{cursor:none!important}body.ds:is(.dct
 #dWin .opts label{font-family:Manrope,AnekB,"Nirmala UI",sans-serif}
 @media(max-width:560px){#dNames .g{grid-template-columns:1fr}#dbar kbd{display:none}}
 
+/* preview: a clearly marked run that never saves anything */
+.pvb{position:absolute;right:calc(var(--u)*30);bottom:calc(var(--u)*30);z-index:2;background:var(--navy);color:#fff;border:0;border-radius:99px;font-weight:700;font-size:calc(var(--u)*38);line-height:1;padding:calc(var(--u)*18) calc(var(--u)*34) calc(var(--u)*22);cursor:pointer}.pvb:hover{background:#2c2f52}
+#pv{position:absolute;z-index:6;top:0;left:50%;transform:translateX(-50%);display:none;align-items:center;gap:calc(var(--u)*10);white-space:nowrap;background:#fff;color:var(--navy);border:solid var(--navy);border-width:0 calc(var(--u)*4) calc(var(--u)*4);border-radius:0 0 calc(var(--u)*20) calc(var(--u)*20);padding:calc(var(--u)*8) calc(var(--u)*10) calc(var(--u)*10) calc(var(--u)*22);font-size:calc(var(--u)*28);line-height:1}
+.pv #pv{display:flex}#pv b{font-weight:800;margin-right:calc(var(--u)*8)}#pv button{border:0;border-radius:calc(var(--u)*12);background:var(--orange);color:var(--navy);font-weight:700;padding:calc(var(--u)*10) calc(var(--u)*16) calc(var(--u)*13);cursor:pointer}#pv button:hover{background:var(--amber)}#pv kbd{font:inherit;font-weight:800;opacity:.6;margin-left:calc(var(--u)*8)}
+body.pv.pv{cursor:default!important}
+
 </style>
 </head>
 <body class="gate">
@@ -252,8 +258,8 @@ body.home{cursor:default!important}body.ds{cursor:none!important}body.ds:is(.dct
 <section id="home" aria-label="Choose a game">
   <div class="top"><svg viewBox="0 0 788 108" role="img" aria-label="onelittleweb"><use href="#globe" fill="url(#gg)"/><use href="#word" fill="#fff"/></svg><p id="hEvent"></p></div>
   <div id="games">
-    <button id="gSpin" type="button"><b>Raffle Draw</b><span class="mini" aria-hidden="true"></span><span class="hubm" aria-hidden="true"><svg viewBox="0 0 126 108"><use href="#globe" fill="url(#gh)"/></svg></span></button>
-    <button id="gShow" type="button"><b>Dumb Show</b><svg class="fig" viewBox="0 0 120 150" aria-hidden="true"><path/><circle r="14"/></svg></button>
+    <div><button id="gSpin" class="card" type="button"><b>Raffle Draw</b><span class="mini" aria-hidden="true"></span><span class="hubm" aria-hidden="true"><svg viewBox="0 0 126 108"><use href="#globe" fill="url(#gh)"/></svg></span></button><button id="vSpin" class="pvb" type="button" aria-label="Preview the raffle draw">Preview</button></div>
+    <div><button id="gShow" class="card" type="button"><b>Dumb Show</b><svg class="fig" viewBox="0 0 120 150" aria-hidden="true"><path/><circle r="14"/></svg></button><button id="vShow" class="pvb" type="button" aria-label="Preview Dumb Show">Preview</button></div>
   </div>
 </section>
 <section id="ds" aria-label="Dumb Show">
@@ -270,6 +276,7 @@ body.home{cursor:default!important}body.ds{cursor:none!important}body.ds:is(.dct
   <div id="dFinal"><div class="rays"></div><h2></h2><div id="dWinner"><span></span></div><div id="dSum"></div></div>
   <div id="dFly" aria-hidden="true">+10</div>
 </section>
+<div id="pv"><b>Preview</b><button type="button" id="pvJ">Skip<kbd>J</kbd></button><button type="button" id="pvE">Result<kbd>E</kbd></button><button type="button" id="pvH">Leave<kbd>H</kbd></button></div>
 
 <canvas id="confetti" aria-hidden="true"></canvas>
 <div id="reh">Rehearsal</div>
@@ -486,7 +493,7 @@ class Sound {
 {
 const $ = s => document.querySelector(s), B = document.body, KEY = "olw-raffle-v1";
 const fresh = () => ({ event: "Annual Retreat 2026", draw: "Raffle Draw", nums: Core.DEFAULT.slice(), log: [], prizes: 3, names: [], len: 11, repeat: false, mute: false, fit: "fill", ratio: [10, 7], px: [780, 546] });
-let S = fresh(), game = "";
+let S = fresh(), game = "", pv = false;      /* pv: a preview is running, so nothing may be saved */
 try { const o = JSON.parse(localStorage.getItem(KEY)); if (o && Array.isArray(o.nums) && Array.isArray(o.log)) S = { ...S, ...o }; } catch {}
 for (const e of S.log) if (e.t === "win" && e.p === undefined) e.p = 0, e.p = Core.prize(S) || 0;      /* winners saved before prizes existed */
 const over = () => Core.prize(S) === 0, prizeName = p => p ? Core.ord(p) + " prize" : "", named = p => p && S.names[p - 1] || "";
@@ -494,7 +501,7 @@ const over = () => Core.prize(S) === 0, prizeName = p => p ? Core.ord(p) + " pri
 const headline = () => S.draw || S.event || "Raffle Draw", subline = () => S.event && S.event.toLowerCase() !== headline().toLowerCase() ? S.event : "";
 /* In a rehearsal the real winners are parked, and nothing drawn is ever saved. Closing or refreshing the page ends it. */
 let parked = null;
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify(parked ? { ...S, log: parked } : S)); } catch {} };
+const save = () => { if (pv) return; try { localStorage.setItem(KEY, JSON.stringify(parked ? { ...S, log: parked } : S)); } catch {} };
 const wins = () => S.log.filter(e => e.t === "win");
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -673,6 +680,7 @@ function rebuild() { lit = -1; last1 = mode !== "gate" && Core.prize(S) === 1; B
 const cv = $("#confetti"), g = cv.getContext("2d"); let parts = [], cs = 1, dirty = false;
 const PAPER = ["#FFFFFF", "#1F00FF", "#16182D", "#FFFFFF", "#1F00FF", "#FFD9C2"];
 function burst() {
+  if (game === "home") return;
   cs = Math.min(1, 1920 / W); cv.width = W * cs; cv.height = H * cs; const s = cv.height / 1080, many = Math.min(1.8, Math.max(1, W / H / 1.78));
   const add = (x, y, vx, vy) => parts.push({ x, y, vx, vy, w: (13 + Math.random() * 15) * s, h: (8 + Math.random() * 11) * s, a: Math.random() * 6, va: (Math.random() - .5) * 9, f: Math.random() * 6, vf: 5 + Math.random() * 9, c: PAPER[Math.floor(Math.random() * 6)], life: 5 + Math.random() * 3, d: 1.1 + Math.random() * .8 });
   for (let i = 0; i < 130 * many; i++) for (const side of [0, 1]) { const v = (1500 + Math.random() * 1700) * s, a = (.9 + Math.random() * .5); add(side ? cv.width : 0, cv.height * 1.02, (side ? -1 : 1) * Math.cos(a) * v * many, -Math.sin(a) * v); }
@@ -752,7 +760,7 @@ function startAgain() {
 }
 /* Rehearse with a clean slate, then go back to the start screen with the real draw exactly as it was. */
 function rehearse() {
-  if (!ready() || !(mode === "gate" || mode === "idle" || mode === "reveal")) return;
+  if (pv || !ready() || !(mode === "gate" || mode === "idle" || mode === "reveal")) return;
   if (mode === "reveal") return closeReveal(() => { lockUntil = 0; rehearse(); });
   const on = !parked; if (on) { parked = S.log; S.log = []; } else { S.log = parked; parked = null; }
   B.classList.toggle("reh", on); B.classList.remove("boarding", "fin", "grand"); parts = []; sound(s => s.hush()); mode = "gate"; B.classList.add("gate"); controls(false); hold(8000); rebuild(); lockUntil = performance.now() + 400; bar();
@@ -770,12 +778,12 @@ function startSound() { if (snd) return snd.c.resume(); try { const c = new (win
 function begin() {
   if (mode !== "gate") return; mode = "idle"; B.classList.remove("gate"); rebuild(); lockUntil = performance.now() + 700;
   startSound(); sound(s => s.chime());
-  if (!document.fullscreenElement) full(true); wake(); bar(); if (over()) board(true);
+  if (!document.fullscreenElement && !pv) full(true); wake(); bar(); if (over()) board(true);
 }
 function bar() {
   const free = mode === "idle" || mode === "reveal", p = Core.pool(S).length;
   $("#bGo span").textContent = over() ? "Show the results" : boarding() ? "Back to the wheel" : mode === "reveal" ? (Core.prize(S) ? "Next: " + prizeName(Core.prize(S)) : "Next draw") : mode === "spinning" ? "Spinning" : Core.prize(S) ? "Spin for " + prizeName(Core.prize(S)) : "Spin"; $("#bGo").disabled = !free || (boarding() && over()) || (mode === "idle" && !p && !boarding() && !over());
-  $("#bAbsent").hidden = mode !== "reveal"; $("#bUndo").disabled = !free || !S.log.length; $("#bAgain").disabled = !free || !S.log.length; $("#bBoard").disabled = !free; $("#bBoard span").textContent = boarding() ? "Hide winners" : "Winners"; $("#bSet").disabled = !free; $("#bReh").disabled = !free; $("#bReh span").textContent = parked ? "End rehearsal" : "Rehearse"; $("#bMute span").textContent = S.mute ? "Sound off" : "Sound on";
+  $("#bAbsent").hidden = mode !== "reveal"; $("#bUndo").disabled = !free || !S.log.length; $("#bAgain").disabled = !free || !S.log.length; $("#bBoard").disabled = !free; $("#bBoard span").textContent = boarding() ? "Hide winners" : "Winners"; $("#bSet").disabled = !free; $("#bReh").disabled = !free || pv; $("#bReh span").textContent = parked ? "End rehearsal" : "Rehearse"; $("#bMute span").textContent = S.mute ? "Sound off" : "Sound on";
 }
 
 /* --- numbers and settings --- */
@@ -801,6 +809,7 @@ for (const id in acts) $("#" + id).addEventListener("click", e => { if (e.detail
 const keys = { " ": next, Enter: next, PageDown: next, ArrowRight: next, x: absent, u: undo, s: startAgain, w: () => ready() && board(), n: openPanel, m: mute, f: full, r: rehearse, h: games, c: () => controls(!B.classList.contains("ctl"), 9000) };
 addEventListener("keydown", e => {
   if (e.repeat || e.ctrlKey || e.metaKey || e.altKey || document.querySelector("dialog[open]")) return;
+  if (pv && !e.target.closest?.("input,textarea")) { const k = { j: skip, e: finish, h: () => location.hash = "" }[e.key.toLowerCase()]; if (k) { e.preventDefault(); return k(); } }
   if (game === "home") { const k = { 1: "gSpin", 2: "gShow", " ": "gSpin", Enter: "gSpin" }[e.key]; if (k && !e.target.closest?.("button")) { e.preventDefault(); $("#" + k).click(); } else if (e.key === "f") full(); return; }
   if ((e.key === " " || e.key === "Enter") && e.target.closest?.("button")) return;
   if (game === "ds") return DS.key(e);
@@ -828,7 +837,7 @@ const DS = (() => {
     const o = JSON.parse(localStorage.getItem(DKEY));
     if (o && PH.includes(o.ph) && Array.isArray(o.res) && Array.isArray(o.names) && Array.isArray(o.teams) && Array.isArray(o.hist)) D = { ...blank(), ...o };
   } catch {}
-  const save = () => { try { localStorage.setItem(DKEY, JSON.stringify({ ...D, left: live() })); } catch {} };
+  const save = () => { if (pv) return; try { localStorage.setItem(DKEY, JSON.stringify({ ...D, left: live() })); } catch {} };
   /* the clock always comes back paused after a refresh */
   let endAt = 0, running = false, lastSec = null, lock = 0, card = false, flown = null;
   const live = () => running ? Math.max(0, endAt - performance.now()) : D.left;
@@ -990,9 +999,25 @@ const DS = (() => {
     $("#dFull").style.clipPath = `inset(0 ${(100 - l / MIN * 100).toFixed(2)}% 0 0)`;
     if (s !== lastSec) { lastSec = s; clock(); save(); if (s < 60) sound(x => x.second(s)); const c = $("#dClock"); c.classList.remove("beat"); if (s <= 10) { void c.offsetWidth; c.classList.add("beat"); } }
   }
+  /* --- preview: a game of its own, with a skip and a quick ending. The real game waits untouched. --- */
+  let real = null;
+  function hold() { real = D; const t = D.teams; D = blank(); D.teams = [...t]; D.ph = "ready"; }
+  function release() { D = real; real = null; }
+  function skip() {
+    lock = 0; if (card) { card = false; return render(); } const ph = D.ph, l = live();
+    if (ph === "setup") return D.ph = "ready", render(); if (ph === "ready") return start(); if (ph === "decide") return award(opp());
+    if (ph === "act") { if (l > 3000 || !running) { endAt = performance.now() + Math.min(l, 3000); running = true; render(); } else timeUp(); return; }
+    main();
+  }
+  function finish() {
+    if (D.ph === "final" && !card) return; const r = D.ph === "result" || D.ph === "last" ? D.r + 1 : D.r; running = false;
+    for (let i = r; i < D.total; i++) { const own = turn(i), k = Core.randInt(4); D.res[i] = { w: k < 2 ? own : k === 2 ? 1 - own : -1, why: k < 2 ? "" : "time" }; }
+    if (tied()) { const a = D.res[D.total - 1]; a.w = a.w < 0 ? turn(D.total - 1) : -1; }
+    D.r = D.total - 1; D.ph = "last"; clearInterval(bump); bump = 0; sound(s => s.hush()); reveal();
+  }
   setInterval(() => { if (document.hidden && running) frame(performance.now()); }, 250);
   return {
-    frame, render, stir: stirD,
+    frame, render, stir: stirD, hold, release, skip, finish,
     enter() { card = false; show(false); render(); if (D.ph !== "setup") { wake(); } },
     leave() { if (running) { stop(); save(); } clearInterval(bump); bump = 0; show(false); parts = []; sound(s => s.hush()); B.classList.remove("dsetup", "dfinal", "dpaused", "dlast", "pop"); },
     key(e) {
@@ -1002,15 +1027,40 @@ const DS = (() => {
   };
 })();
 
+/* --- preview: both games on a copy of their settings. save() does nothing until it ends, then the real ones come back. --- */
+let held = null, view = "";
+function clean() {      /* the wheel back on its start screen, whatever it was doing */
+  run = null; omega = 0; blur.style.opacity = 0; dim.style.opacity = 0; rev.style.visibility = "hidden"; rev.classList.remove("show"); parts = []; mode = "gate"; lockUntil = 0;
+  B.classList.remove("boarding", "fin", "grand", "spin", "hold"); B.classList.add("gate"); layout(); rebuild(); bar();
+}
+function startPreview() { held = { S, parked }; S = { ...JSON.parse(JSON.stringify(S)), log: [] }; parked = null; pv = true; B.classList.add("pv"); B.classList.remove("reh"); DS.hold(); clean(); }
+function endPreview() { S = held.S; parked = held.parked; held = null; pv = false; B.classList.remove("pv"); B.classList.toggle("reh", !!parked); DS.release(); snd?.mute(S.mute); clean(); }
+function skip() {
+  if (!pv || document.querySelector("dialog[open]")) return; if (game === "ds") return DS.skip();
+  const rush = () => { if (mode === "spinning") { sound(s => s.hush()); run.t0 = Math.min(run.t0, performance.now() - (run.T - .6) * 1000); } };
+  if (mode === "spinning") return rush(); if (mode !== "idle" && mode !== "reveal") return;
+  lockUntil = 0; const from = mode; next(); if (from === "idle") rush();
+}
+function finish() {
+  if (!pv || document.querySelector("dialog[open]")) return; if (game === "ds") return DS.finish();
+  if (mode === "landed" || mode === "busy") return setTimeout(finish, 150);
+  if (mode === "spinning") { run = null; omega = 0; blur.style.opacity = 0; B.classList.remove("spin"); mode = "idle"; }
+  for (let n = 0; n < (S.prizes || 3); n++) { const w = Core.draw(S); if (w === null) break; S.log.push({ n: w, t: "win", p: Core.prize(S) || 0 }); }
+  const f = () => { B.classList.remove("boarding"); rebuild(); lockUntil = 0; board(true); if (!calm.matches) burst(); }; sound(s => { s.hush(); s.good(); }); mode === "reveal" ? closeReveal(f) : f();
+}
+$("#pvJ").onclick = skip; $("#pvE").onclick = finish; $("#pvH").onclick = () => location.hash = "";
+document.querySelectorAll("#pv button").forEach(b => b.addEventListener("click", () => b.blur()));
+
 /* --- which game is on the screen. The address remembers it, so a refresh stays in the same game. --- */
 function route() {
-  const to = { "#raffle": "spin", "#dumb-show": "ds" }[location.hash] || "home"; if (to === game) return;
-  if (game === "spin" && !(mode === "gate" || mode === "idle" || mode === "reveal")) { location.hash = "#raffle"; return; }      /* never leave a spin half way */
+  const h = location.hash, to = { "#raffle": "spin", "#raffle-preview": "spin", "#dumb-show": "ds", "#dumb-show-preview": "ds" }[h] || "home", p = to !== "home" && h.endsWith("preview"); if (to + p === view) return;
+  if (game === "spin" && !(mode === "gate" || mode === "idle" || mode === "reveal" || (pv && mode === "spinning"))) { if (pv) setTimeout(route, 150); else location.hash = "#raffle"; return; }      /* never leave a spin half way */
   document.querySelectorAll("dialog[open]").forEach(d => d.close()); if (game === "ds") DS.leave(); if (game === "spin") { controls(false); parts = []; sound(s => s.hush()); }
-  game = to; $("#stage").inert = to !== "spin"; B.classList.toggle("home", to === "home"); B.classList.toggle("ds", to === "ds"); document.title = to === "ds" ? "Dumb Show" : "Raffle Draw"; $("#hEvent").textContent = S.event;
-  if (to === "ds") DS.enter(); if (to === "spin") { hold(20000); bar(); }
+  if (pv) endPreview(); if (p) startPreview(); view = to + p;
+  game = to; $("#stage").inert = to !== "spin"; B.classList.toggle("home", to === "home"); B.classList.toggle("ds", to === "ds"); document.title = (to === "ds" ? "Dumb Show" : "Raffle Draw") + (p ? " preview" : ""); $("#hEvent").textContent = S.event;
+  if (to === "ds") DS.enter(); if (to === "spin") { if (p) begin(); else { hold(20000); bar(); } }
 }
-$("#gSpin").onclick = () => location.hash = "#raffle"; $("#gShow").onclick = () => location.hash = "#dumb-show";
+for (const [b, h] of [["#gSpin", "raffle"], ["#gShow", "dumb-show"], ["#vSpin", "raffle-preview"], ["#vShow", "dumb-show-preview"]]) $(b).onclick = () => { if (b[1] === "v") startSound(); location.hash = h; };
 addEventListener("hashchange", route);
 
 /* --- go --- */

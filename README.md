@@ -28,6 +28,10 @@ Two teams take turns for 10 rounds. A right guess within 1 minute is 10 points. 
 - **T**: tie-break, one more round each
 - **R**: start again, after a confirmation
 
+## Preview
+
+Each game has a **Preview** button on the first screen. It is marked on the screen and never saves anything. **J** skips ahead, **E** goes straight to the result and **H** leaves.
+
 Winners and scores are saved only in the browser that runs the game. The page works offline once it has loaded.
 
 The Manrope and Anek Bangla typefaces are used under the SIL Open Font License.
