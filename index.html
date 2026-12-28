@@ -243,13 +243,13 @@ body.home{cursor:default!important}body.ds{cursor:none!important}body.ds:is(.dct
 
 /* preview: a clearly marked run that never saves anything */
 .pvb{position:absolute;right:calc(var(--u)*28);bottom:calc(var(--u)*28);z-index:2;background:#fff;color:var(--navy);border:calc(var(--u)*6) solid var(--navy);border-radius:99px;box-shadow:calc(var(--u)*6) calc(var(--u)*6) 0 var(--navy);font-weight:800;font-size:calc(var(--u)*56);line-height:1;padding:calc(var(--u)*20) calc(var(--u)*44) calc(var(--u)*27);cursor:pointer}.pvb:hover{background:var(--amber)}.pvb.up{bottom:calc(var(--u)*156)}.pvb[hidden]{display:none}
-#pv{position:absolute;z-index:6;top:0;left:50%;transform:translateX(-50%);display:none;align-items:center;gap:calc(var(--k)*10);white-space:nowrap;--k:calc(var(--u)*1);background:#fff;color:var(--navy);border:solid var(--navy);border-width:0 calc(var(--u)*4) calc(var(--u)*4);border-radius:0 0 calc(var(--u)*20) calc(var(--u)*20);padding:calc(var(--k)*8) calc(var(--k)*10) calc(var(--k)*10);font-size:calc(var(--k)*28);line-height:1}
-.pv #pv{display:flex}.pvbig #pv{--k:calc(var(--u)*1.9)}#pv b{font-weight:800;margin:0 calc(var(--k)*8)}.pvbig #pv b{display:none}#pv button{border:0;border-radius:calc(var(--k)*12);background:var(--orange);color:var(--navy);font-weight:700;padding:calc(var(--k)*10) calc(var(--k)*16) calc(var(--k)*13);cursor:pointer}#pv button:hover{background:var(--amber)}#pv kbd{font:inherit;font-weight:800;opacity:.7;margin-left:calc(var(--k)*8)}#pvH{background:var(--mist)!important}
+#pv{position:absolute;z-index:6;top:0;left:50%;transform:translate(-50%,-110%);visibility:hidden;transition:transform .3s,visibility .3s;display:none;align-items:center;gap:calc(var(--k)*10);white-space:nowrap;--k:calc(var(--u)*1.3);background:#fff;color:var(--navy);border:solid var(--navy);border-width:0 calc(var(--u)*4) calc(var(--u)*4);border-radius:0 0 calc(var(--u)*20) calc(var(--u)*20);padding:calc(var(--k)*8) calc(var(--k)*10) calc(var(--k)*10);font-size:calc(var(--k)*28);line-height:1}
+.pv #pv{display:flex}.pvbig #pv{transform:translate(-50%,0);visibility:visible}#pvm{position:absolute;z-index:6;left:calc(var(--u)*12);top:calc(var(--u)*10);display:none;background:var(--navy);color:#fff;font-weight:700;font-size:calc(var(--u)*20);line-height:1;padding:calc(var(--u)*5) calc(var(--u)*12) calc(var(--u)*7);border-radius:99px;opacity:.75;pointer-events:none}.pv #pvm{display:block}#pv b{font-weight:800;margin:0 calc(var(--k)*8)}#pv b{display:none}#pv button{border:0;border-radius:calc(var(--k)*12);background:var(--orange);color:var(--navy);font-weight:700;padding:calc(var(--k)*10) calc(var(--k)*16) calc(var(--k)*13);cursor:pointer}#pv button:hover{background:var(--amber)}#pv kbd{font:inherit;font-weight:800;opacity:.7;margin-left:calc(var(--k)*8)}#pvH{background:var(--mist)!important}
 #tab{position:absolute;z-index:6;top:0;left:50%;transform:translate(-50%,-110%);visibility:hidden;display:flex;gap:calc(var(--u)*12);white-space:nowrap;background:#fff;border:solid var(--navy);border-width:0 calc(var(--u)*4) calc(var(--u)*4);border-radius:0 0 calc(var(--u)*20) calc(var(--u)*20);padding:calc(var(--u)*9) calc(var(--u)*12) calc(var(--u)*12);font-size:calc(var(--u)*32);line-height:1;transition:transform .35s,visibility .35s}
 .tabon #tab{transform:translate(-50%,0);visibility:visible}#tab button{border:0;border-radius:calc(var(--u)*12);background:var(--orange);color:var(--navy);font-weight:700;padding:calc(var(--u)*11) calc(var(--u)*22) calc(var(--u)*14);cursor:pointer}#tab button:hover{background:var(--amber)}#tab #tabR{background:var(--mist)}#tab kbd{font:inherit;font-weight:800;opacity:.7;margin-left:calc(var(--u)*8)}:is(#tab,#pv) [hidden]{display:none}#tab.three{font-size:calc(var(--u)*27);gap:calc(var(--u)*8)}#tab.three button{padding:calc(var(--u)*13) calc(var(--u)*15) calc(var(--u)*16)}#pv:has(#pvT:not([hidden])) b{display:none}#tab #tabT:not([hidden])~#tabH{background:var(--mist)}.rw .sum{padding-left:calc(var(--u)*24)}
 body:not(.ds) #tab{top:auto;bottom:0;transform:translate(-50%,110%);border-width:calc(var(--u)*4) calc(var(--u)*4) 0;border-radius:calc(var(--u)*20) calc(var(--u)*20) 0 0;padding:calc(var(--u)*10) calc(var(--u)*12) calc(var(--u)*10)}body.tabon:not(.ds) #tab{transform:translate(-50%,0)}
 body.tabon.tabon{cursor:default!important}
-body.pv.pv{cursor:default!important}
+body.pvbig.pvbig{cursor:default!important}
 
 </style>
 </head>
@@ -307,6 +307,7 @@ body.pv.pv{cursor:default!important}
     <div id="dWho"><h2></h2><p id="dWinner"></p><div id="dSum"></div></div><div id="dFlash"></div></div>
   <div id="dFly" aria-hidden="true"><b>+10</b><small></small></div>
 </section>
+<div id="pvm" aria-hidden="true">Preview</div>
 <div id="pv"><b>Preview</b><button type="button" id="pvJ">Skip<kbd>J</kbd></button><button type="button" id="pvE">Result<kbd>E</kbd></button><button type="button" id="pvT" hidden>Extra round<kbd>T</kbd></button><button type="button" id="pvH">Home<kbd>H</kbd></button></div>
 <div id="tab"><button type="button" id="tabT" hidden>Extra round<kbd>T</kbd></button><button type="button" id="tabH">Home<kbd>H</kbd></button><button type="button" id="tabR">Start again</button></div>
 
@@ -1181,7 +1182,7 @@ function clean() {      /* the wheel back on its start screen, whatever it was d
   run = null; omega = 0; blur.style.opacity = 0; dim.style.opacity = 0; rev.style.visibility = "hidden"; rev.classList.remove("show"); parts = []; mode = "gate"; lockUntil = 0;
   B.classList.remove("boarding", "fin", "grand", "spin", "hold"); B.classList.add("gate"); layout(); rebuild(); bar();
 }
-function startPreview() { held = { S, parked }; S = { ...JSON.parse(JSON.stringify(S)), log: [] }; parked = null; pv = true; B.classList.add("pv"); B.classList.remove("reh"); DS.hold(); clean(); }
+function startPreview() { held = { S, parked }; S = { ...JSON.parse(JSON.stringify(S)), log: [] }; parked = null; pv = true; B.classList.add("pv"); pvShow(4000); B.classList.remove("reh"); DS.hold(); clean(); }
 function endPreview() { S = held.S; parked = held.parked; held = null; pv = false; B.classList.remove("pv", "pvbig"); B.classList.toggle("reh", !!parked); DS.release(); snd?.mute(S.mute); clean(); }
 function skip() {
   if (!pv || document.querySelector("dialog[open]")) return; if (game === "ds") return DS.skip();
@@ -1196,22 +1197,24 @@ function finish() {
   for (let n = 0; n < (S.prizes || 3); n++) { const w = Core.draw(S); if (w === null) break; S.log.push({ n: w, t: "win", p: Core.prize(S) || 0 }); }
   const f = () => { B.classList.remove("boarding"); rebuild(); lockUntil = 0; board(true); if (!calm.matches) burst(); }; sound(s => { s.hush(); s.good(); }); mode === "reveal" ? closeReveal(f) : f();
 }
-let pvT = 0; addEventListener("mousemove", e => { if (!pv || !(e.movementX || e.movementY)) return; B.classList.add("pvbig"); clearTimeout(pvT); pvT = setTimeout(() => B.classList.remove("pvbig"), 5000); });      /* the mouse brings up large buttons at any moment of a preview */
+/* the Preview bar stays off the screen until the mouse moves, and slides away 3 seconds after it stops. The keys work all the time. */
+let pvT = 0; const pvShow = (ms = 3000) => { if (!pv) return; B.classList.add("pvbig"); clearTimeout(pvT); pvT = setTimeout(() => B.classList.remove("pvbig"), ms); };
+addEventListener("mousemove", e => { if (e.movementX || e.movementY) pvShow(); }); addEventListener("pointerdown", e => { if (e.pointerType === "touch") pvShow(5000); });
 $("#pvJ").onclick = skip; $("#pvE").onclick = finish; $("#pvH").onclick = () => location.hash = "";
 document.querySelectorAll("#pv button").forEach(b => b.addEventListener("click", () => b.blur()));
 
 /* --- the way home from a winner or a result: a small tab that comes once the moment has settled, or at once when the mouse moves --- */
-let tabKey = "", tabAt = 0;
+let tabKey = "", tabAt = 0, tabEnd = 0;
 function result() {      /* "" when there is no winner or result on the screen */
   if (pv) return ""; if (game === "ds") return ["", "d1", "d2"][DS.ended() || 0];
   return game !== "spin" ? "" : boarding() ? (over() ? "s1" : "s3") : mode === "reveal" ? "s2" : "";
 }
 function tab(now) {
-  const k = result(); if (k !== tabKey) { tabKey = k; tabAt = now + ({ d1: 1500, d2: 7000, s1: 3500, s2: 5000, s3: 1500 }[k] || 0); $("#tabR").hidden = !k.endsWith("1"); $("#tabR").textContent = game === "ds" ? "New game" : "Start again"; }
+  const k = result(); if (k !== tabKey) { tabKey = k; tabAt = now + ({ d1: 1500, d2: 7000, s1: 3500, s2: 5000, s3: 1500 }[k] || 0); tabEnd = tabAt + 6000; $("#tabR").hidden = !k.endsWith("1"); $("#tabR").textContent = game === "ds" ? "New game" : "Start again"; }
   const tie = game === "ds" && DS.tied(); $("#tabT").hidden = !tie; $("#pvT").hidden = !(pv && tie && DS.ended()); $("#pvJ").hidden = !$("#pvT").hidden; $("#tab").classList.toggle("three", tie && k === "d1");
-  B.classList.toggle("tabon", !!k && now >= tabAt);
+  B.classList.toggle("tabon", !!k && now >= tabAt && now < tabEnd);
 }
-addEventListener("mousemove", e => { if (tabKey && (e.movementX || e.movementY)) tabAt = 0; });
+const tabShow = ms => { if (tabKey) { tabAt = 0; tabEnd = performance.now() + ms; } }; addEventListener("mousemove", e => { if (e.movementX || e.movementY) tabShow(3000); }); addEventListener("pointerdown", e => { if (e.pointerType === "touch") tabShow(5000); });
 $("#tabT").onclick = $("#pvT").onclick = DS.tieBreak; $("#tabH").onclick = () => location.hash = ""; $("#tabR").onclick = () => game === "ds" ? DS.again() : startAgain();
 document.querySelectorAll("#tab button").forEach(b => b.addEventListener("click", () => b.blur()));
 
