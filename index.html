@@ -155,7 +155,7 @@ body.home{cursor:default!important}body.ds{cursor:none!important}body.ds:is(.dct
 .mini{position:absolute;left:50%;top:calc(var(--u)*250);width:calc(var(--u)*760);height:calc(var(--u)*760);margin-left:calc(var(--u)*-380);border-radius:50%;border:calc(var(--u)*22) solid var(--navy);background:conic-gradient(var(--orange) 0 8.333%,var(--blue) 0 16.667%,var(--navy) 0 25%,var(--orange) 0 33.333%,var(--blue) 0 41.667%,var(--navy) 0 50%,var(--orange) 0 58.333%,var(--blue) 0 66.667%,var(--navy) 0 75%,var(--orange) 0 83.333%,var(--blue) 0 91.667%,var(--navy) 0);animation:turn 40s linear infinite}
 .hubm{position:absolute;left:50%;top:calc(var(--u)*530);width:calc(var(--u)*200);height:calc(var(--u)*200);margin-left:calc(var(--u)*-100);border-radius:50%;background:#fff;border:calc(var(--u)*14) solid var(--navy);display:grid;place-items:center}.hubm svg{width:66%;margin-left:-5%;overflow:visible}
 .fig{overflow:visible}.fig path{fill:none;stroke-width:13;stroke-linecap:round;stroke-linejoin:round;stroke:currentColor}.fig circle{fill:currentColor}
-#gShow .fig{position:absolute;left:50%;bottom:calc(var(--u)*48);height:calc(100% - var(--u)*240);transform:translateX(-50%)}
+#gShow .fig{position:absolute;left:42%;bottom:calc(var(--u)*48);height:calc(100% - var(--u)*240);transform:translateX(-50%)}
 
 /* scoreboard */
 #dTeams{flex:none;display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*40)}
@@ -218,7 +218,7 @@ body.home{cursor:default!important}body.ds{cursor:none!important}body.ds:is(.dct
 @media(max-width:560px){#dNames .g{grid-template-columns:1fr}#dbar kbd{display:none}}
 
 /* preview: a clearly marked run that never saves anything */
-.pvb{position:absolute;right:calc(var(--u)*30);bottom:calc(var(--u)*30);z-index:2;background:var(--navy);color:#fff;border:0;border-radius:99px;font-weight:700;font-size:calc(var(--u)*38);line-height:1;padding:calc(var(--u)*18) calc(var(--u)*34) calc(var(--u)*22);cursor:pointer}.pvb:hover{background:#2c2f52}
+.pvb{position:absolute;right:calc(var(--u)*30);bottom:calc(var(--u)*30);z-index:2;background:#fff;color:var(--navy);border:calc(var(--u)*5) solid var(--navy);border-radius:99px;font-weight:700;font-size:calc(var(--u)*38);line-height:1;padding:calc(var(--u)*18) calc(var(--u)*34) calc(var(--u)*22);cursor:pointer}.pvb:hover{background:var(--mist)}
 #pv{position:absolute;z-index:6;top:0;left:50%;transform:translateX(-50%);display:none;align-items:center;gap:calc(var(--u)*10);white-space:nowrap;background:#fff;color:var(--navy);border:solid var(--navy);border-width:0 calc(var(--u)*4) calc(var(--u)*4);border-radius:0 0 calc(var(--u)*20) calc(var(--u)*20);padding:calc(var(--u)*8) calc(var(--u)*10) calc(var(--u)*10) calc(var(--u)*22);font-size:calc(var(--u)*28);line-height:1}
 .pv #pv{display:flex}#pv b{font-weight:800;margin-right:calc(var(--u)*8)}#pv button{border:0;border-radius:calc(var(--u)*12);background:var(--orange);color:var(--navy);font-weight:700;padding:calc(var(--u)*10) calc(var(--u)*16) calc(var(--u)*13);cursor:pointer}#pv button:hover{background:var(--amber)}#pv kbd{font:inherit;font-weight:800;opacity:.6;margin-left:calc(var(--u)*8)}
 body.pv.pv{cursor:default!important}
