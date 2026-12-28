@@ -24,9 +24,12 @@ Two teams take turns for 10 rounds. One member acts without a word and their own
 - **A**: character names (optional, shown on the score card only after their round)
 - **K**: score card
 - **W**: pick or type the winner's name, after the last round
-- **T**: tie-break, one more round each
+- **T**: extra round after a tie, one for each team, as often as needed
 - **G**: play the finale again
-- **R**: start again, after a confirmation
+- **P**: team colors
+- **R**: new game, with the same characters in the same order or with new ones
+
+A color word in a team's name, such as Team Green, picks that color. The swatches under the names change it.
 
 ## Preview
 

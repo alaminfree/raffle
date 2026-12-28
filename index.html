@@ -160,8 +160,8 @@ body.home{cursor:default!important}body.ds{cursor:none!important}body.ds:is(.dct
 /* scoreboard */
 #dTeams{flex:none;display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*40)}
 .dsetup #dTeams,.dfinal #dTeams{display:none}
-.team{position:relative;height:calc(var(--u)*214);border:calc(var(--u)*6) solid var(--navy);border-radius:calc(var(--u)*30);box-shadow:calc(var(--u)*10) calc(var(--u)*10) 0 var(--navy);display:flex;align-items:center;gap:calc(var(--u)*24);padding:0 calc(var(--u)*38)}
-.t0{background:var(--orange);color:var(--navy)}.t1{background:#fff;color:var(--blue)}
+.team{position:relative;height:calc(var(--u)*214);border:calc(var(--u)*6) solid var(--e);border-radius:calc(var(--u)*30);box-shadow:calc(var(--u)*10) calc(var(--u)*10) 0 var(--navy);display:flex;align-items:center;gap:calc(var(--u)*24);padding:0 calc(var(--u)*38)}
+.t0{--c:var(--c0);--x:var(--x0);--e:var(--e0);--o:var(--o0)}.t1{--c:var(--c1);--x:var(--x1);--e:var(--e1);--o:var(--o1)}:is(.t0,.t1):not(#dClock){background:var(--c);color:var(--x)}
 .team .nm{flex:1;min-width:0;font-weight:800;line-height:1.12;letter-spacing:-.03em}
 .team .sc{flex:none;font-weight:800;font-size:calc(var(--u)*176);line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
 .team .tag{position:absolute;left:calc(var(--u)*34);bottom:calc(var(--u)*-36);background:var(--navy);color:#fff;font-weight:700;font-size:calc(var(--u)*34);line-height:1;padding:calc(var(--u)*10) calc(var(--u)*22) calc(var(--u)*13);border-radius:99px;display:none}
@@ -172,32 +172,32 @@ body.home{cursor:default!important}body.ds{cursor:none!important}body.ds:is(.dct
 #dMid{flex:1;min-height:0;position:relative;margin-top:calc(var(--u)*14)}
 #dMid>div{position:absolute;inset:0;display:none}
 #dMid>.see{display:flex}
-#dTurn{align-items:center;gap:calc(var(--u)*70)}#dTurn .fig{height:92%;flex:none;margin-left:calc(var(--u)*30)}#dTurn div{flex:1;min-width:0}
+#dTurn{align-items:center;gap:calc(var(--u)*70)}#dTurn .fig{height:92%;flex:none;margin-left:calc(var(--u)*30)}#dTurn div{flex:1;min-width:0}#dTurn .fig{color:var(--f,#fff)}
 .big{font-weight:800;line-height:1.08;letter-spacing:-.04em}.say{font-weight:600;font-size:calc(var(--u)*50);line-height:1.25;color:var(--mist);margin-top:calc(var(--u)*26)}
-#dAct{flex-direction:column;gap:calc(var(--u)*26)}#dAct>.big{flex:none;white-space:nowrap}#dClock{position:relative;flex:1;min-height:0;border:calc(var(--u)*6) solid var(--navy);border-radius:calc(var(--u)*40);box-shadow:calc(var(--u)*12) calc(var(--u)*12) 0 var(--navy);overflow:hidden}
+#dAct{flex-direction:column;gap:calc(var(--u)*26)}#dAct>.big{flex:none;white-space:nowrap}#dClock{position:relative;flex:1;min-height:0;border:calc(var(--u)*6) solid var(--navy);border-radius:calc(var(--u)*40);box-shadow:calc(var(--u)*12) calc(var(--u)*12) 0 var(--navy);overflow:hidden}#dClock{border-color:var(--e)}
 #dClock>div{position:absolute;inset:0;display:grid;place-items:center;font-weight:800;font-size:calc(var(--u)*480);line-height:1;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
 #dClock span{display:block;margin-top:-.07em}
-#dEmpty{background:var(--deep);color:#fff}#dFull{background:var(--amber);color:var(--navy);will-change:clip-path}.dlast #dFull{background:var(--orange)}
+#dEmpty{background:var(--deep);color:#fff}#dFull{background:var(--c);color:var(--x);will-change:clip-path}
 #dClock.beat span{animation:beat .9s ease-out}@keyframes beat{from{transform:scale(1.14)}to{transform:none}}
 #dClock em{position:absolute;right:calc(var(--u)*30);top:calc(var(--u)*26);z-index:1;background:var(--navy);color:#fff;font-style:normal;font-weight:700;font-size:calc(var(--u)*46);line-height:1;padding:calc(var(--u)*14) calc(var(--u)*28) calc(var(--u)*18);border-radius:99px;display:none}.dpaused #dClock em{display:block}
-#dAsk{flex-direction:column;justify-content:space-between;border:calc(var(--u)*6) solid var(--navy);border-radius:calc(var(--u)*40);box-shadow:calc(var(--u)*12) calc(var(--u)*12) 0 var(--navy);padding:calc(var(--u)*34) calc(var(--u)*54) calc(var(--u)*44)}
+#dAsk{flex-direction:column;justify-content:space-between;border:calc(var(--u)*6) solid var(--e);border-radius:calc(var(--u)*40);box-shadow:calc(var(--u)*12) calc(var(--u)*12) 0 var(--navy);padding:calc(var(--u)*34) calc(var(--u)*54) calc(var(--u)*44)}
 #dAsk .say{color:inherit;margin:0;font-weight:700;font-size:calc(var(--u)*54);line-height:1.15}#dAsk .pts:empty{display:none}
 .yn{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*40)}
-.yn button{display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*24);background:#fff;color:var(--navy);border:calc(var(--u)*6) solid var(--navy);border-radius:calc(var(--u)*30);box-shadow:calc(var(--u)*8) calc(var(--u)*8) 0 var(--navy);font-weight:800;font-size:calc(var(--u)*88);line-height:1;padding:calc(var(--u)*24) calc(var(--u)*20) calc(var(--u)*32);cursor:pointer}
+.yn button{display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*24);background:#fff;color:var(--navy);border:calc(var(--u)*6) solid var(--x);border-radius:calc(var(--u)*30);box-shadow:calc(var(--u)*8) calc(var(--u)*8) 0 var(--navy);font-weight:800;font-size:calc(var(--u)*88);line-height:1;padding:calc(var(--u)*24) calc(var(--u)*20) calc(var(--u)*32);cursor:pointer}
 #dYes{background:var(--navy);color:#fff}.yn button:hover{transform:translate(calc(var(--u)*3),calc(var(--u)*3));box-shadow:calc(var(--u)*5) calc(var(--u)*5) 0 var(--navy)}
 .yn svg{height:.8em;fill:none;stroke:currentColor;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.yn kbd{font:inherit;font-size:.5em;opacity:.65}
 .dask{--ask:1}body.ds.dask{cursor:default!important}
 #dCard{flex-direction:column;gap:calc(var(--u)*24)}
 .dcardon .team{height:calc(var(--u)*158)}.dcardon .team .sc{font-size:calc(var(--u)*138)}
 #dCard{gap:calc(var(--u)*20)!important}
-#dHead{flex:none;height:calc(var(--u)*98);display:flex;align-items:center;font-weight:800}#dHead:empty{display:none}#dHead .big{width:100%}#dHead .slot{border:calc(var(--u)*5) solid var(--navy);border-radius:calc(var(--u)*22);box-shadow:calc(var(--u)*7) calc(var(--u)*7) 0 var(--navy);padding:calc(var(--u)*8) calc(var(--u)*28) calc(var(--u)*8);white-space:nowrap}
+#dHead{flex:none;height:calc(var(--u)*98);display:flex;align-items:center;font-weight:800}#dHead:empty{display:none}#dHead .big{width:100%}#dHead .slot{border:calc(var(--u)*5) solid var(--e);border-radius:calc(var(--u)*22);box-shadow:calc(var(--u)*7) calc(var(--u)*7) 0 var(--navy);padding:calc(var(--u)*8) calc(var(--u)*28) calc(var(--u)*8);white-space:nowrap}
 #dRows{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*7) calc(var(--u)*40)}
 .rw{display:flex;align-items:center;justify-content:flex-end;gap:calc(var(--u)*18);min-width:0;min-height:0;background:var(--deep);border-radius:calc(var(--u)*12);overflow:hidden;font-size:calc(var(--u)*36*var(--f,1));font-weight:700;padding-right:calc(var(--u)*38)}
 .rw>b{align-self:stretch;width:calc(var(--u)*74);display:grid;place-items:center;font-weight:800;line-height:1;flex:none}
 .rw .nm{flex:1;font-weight:700;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.3;min-width:0}
-.rw i{font-style:normal;font-weight:800;line-height:1;flex:none;white-space:nowrap;border-radius:calc(var(--u)*10);padding:.1em .5em .16em;margin-right:-.5em}.rw i.no{color:#c9c2ff;font-weight:700}
+.rw i{font-style:normal;font-weight:800;line-height:1;flex:none;white-space:nowrap;border-radius:calc(var(--u)*10);padding:.1em .5em .16em;margin-right:-.5em}.rw :is(.t0,.t1){box-shadow:inset 0 0 0 calc(var(--u)*3) var(--o)}.rw i.no{color:#c9c2ff;font-weight:700}
 .rw.now{background:#3a20ff}
-#dFly small{display:block;font-size:.36em;line-height:1.15;margin-top:.12em;white-space:nowrap}#dFly{position:absolute;z-index:3;left:0;top:0;text-align:center;font-weight:800;font-size:calc(var(--u)*150);line-height:1;padding:calc(var(--u)*18) calc(var(--u)*44) calc(var(--u)*28);border:calc(var(--u)*6) solid var(--navy);border-radius:calc(var(--u)*34);visibility:hidden}
+#dFly small{display:block;font-size:.36em;line-height:1.15;margin-top:.12em;white-space:nowrap}#dFly{position:absolute;z-index:3;left:0;top:0;text-align:center;font-weight:800;font-size:calc(var(--u)*150);line-height:1;padding:calc(var(--u)*18) calc(var(--u)*44) calc(var(--u)*28);border:calc(var(--u)*6) solid var(--e);border-radius:calc(var(--u)*34);visibility:hidden}
 
 /* setup */
 #dSet{gap:calc(var(--u)*70);align-items:stretch}
@@ -210,6 +210,10 @@ body.home{cursor:default!important}body.ds{cursor:none!important}body.ds:is(.dct
 #dForm .ln{background:none;border:0;color:var(--blue);font-weight:700;font-size:calc(var(--u)*34);padding:calc(var(--u)*8);cursor:pointer;justify-self:center}#dForm .ln:hover{text-decoration:underline}
 #dErr{color:#b32600;font-weight:700;font-size:calc(var(--u)*32)}#dErr:empty{display:none}
 
+.sws{display:flex;gap:calc(var(--u)*12);margin-top:calc(var(--u)*16)}.sw{position:relative;flex:1;aspect-ratio:1;min-width:0;padding:0;border:calc(var(--u)*4) solid var(--navy);border-radius:50%;background:var(--s);cursor:pointer;margin:0!important;display:block}
+.sw:disabled{opacity:.22;cursor:default}.sw.any{overflow:hidden;background:conic-gradient(#ff3b3b,#ffd21f,#12b34f,#0095ff,#8b2be2,#ff3b3b)}.sw.own{background:var(--s)}.sw input[type=color]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;padding:0;border:0}
+.sw.on::after{content:"";position:absolute;left:33%;top:16%;width:25%;height:46%;border:solid currentColor;border-width:0 calc(var(--u)*7) calc(var(--u)*7) 0;transform:rotate(43deg)}.sw:focus-visible,.sw:focus-within{outline:calc(var(--u)*5) solid var(--blue);outline-offset:calc(var(--u)*3)}
+#dCols .sws{gap:10px;margin-top:10px}#dCols .sw{border-width:3px}#dCols .sw.on::after{border-width:0 5px 5px 0}#dCols b{font-size:20px;font-weight:800;font-family:Manrope,AnekB,"Nirmala UI",sans-serif}
 /* grand finale: the race, the pause, the winner */
 #dFinal{position:absolute;inset:0;overflow:hidden;background:var(--navy);display:none;color:#fff}.dfinal #dFinal{display:block}
 #dFinal>*{position:absolute;inset:0;visibility:hidden}#dFinal h2{font-weight:800;line-height:1;letter-spacing:-.04em}
@@ -223,13 +227,13 @@ body.home{cursor:default!important}body.ds{cursor:none!important}body.ds:is(.dct
 .bars b{font-weight:800;font-size:calc(var(--u)*230);line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}.bars .nm{width:100%;text-align:center;font-weight:800;line-height:1.12;letter-spacing:-.03em}
 .hot .bars div{animation:shake .12s linear infinite}@keyframes shake{25%{transform:translate(calc(var(--u)*5),calc(var(--u)*-3))}75%{transform:translate(calc(var(--u)*-5),calc(var(--u)*3))}}
 #dAnd{display:grid;place-items:center;text-align:center;font-size:calc(var(--u)*180)}.fb #dAnd{animation:near 2.1s cubic-bezier(.3,0,.8,.6) both}@keyframes near{from{transform:scale(.72);opacity:0}25%{opacity:1}to{transform:scale(1.04)}}
-.wt0 .rays,.wt2 .rays{background:repeating-conic-gradient(var(--amber) 0 7.5deg,var(--orange) 7.5deg 15deg)}.wt1 .rays{background:repeating-conic-gradient(#3a20ff 0 7.5deg,var(--blue) 7.5deg 15deg)}
+.wt0{--c:var(--c0);--r:var(--r0);--x:var(--x0);--w:var(--w0)}.wt1{--c:var(--c1);--r:var(--r1);--x:var(--x1);--w:var(--w1)}.wt2{--c:var(--c0);--r:var(--c1);--x:#fff;--w:#fff}#dFinal .rays{background:repeating-conic-gradient(var(--r) 0 7.5deg,var(--c) 7.5deg 15deg)}
 #dWho{display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:calc(var(--u)*86) calc(var(--u)*60) calc(var(--u)*56)}
-#dWho h2{font-size:calc(var(--u)*130);color:var(--navy)}.wt1 #dWho h2{color:var(--amber)}
-#dWinner{white-space:pre;text-align:center;font-weight:800;line-height:1.06;letter-spacing:-.045em;color:#fff;-webkit-text-stroke:calc(var(--u)*30) var(--navy);paint-order:stroke fill;filter:drop-shadow(calc(var(--u)*12) calc(var(--u)*14) 0 var(--navy))}
+#dWho h2{font-size:calc(var(--u)*130);color:var(--x)}.wt2 #dWho h2{-webkit-text-stroke:calc(var(--u)*20) var(--navy);paint-order:stroke fill}
+#dWinner{white-space:pre;text-align:center;font-weight:800;line-height:1.06;letter-spacing:-.045em;color:var(--w);-webkit-text-stroke:calc(var(--u)*30) var(--navy);paint-order:stroke fill;filter:drop-shadow(calc(var(--u)*12) calc(var(--u)*14) 0 var(--navy))}
 .slam #dWinner{animation:slam .55s cubic-bezier(.15,1.35,.35,1) both,throb 1.2s ease-in-out .9s infinite alternate}@keyframes slam{from{transform:scale(4);opacity:0}}@keyframes throb{to{transform:scale(1.035)}}
 #dFlash{background:#fff;opacity:0;pointer-events:none}.slam #dFlash{animation:flash .9s ease-out both}@keyframes flash{from{opacity:1}}
-#dSum{display:flex;gap:calc(var(--u)*30)}#dSum div{border:calc(var(--u)*6) solid var(--navy);border-radius:calc(var(--u)*24);padding:calc(var(--u)*14) calc(var(--u)*30) calc(var(--u)*18);font-weight:800;font-size:calc(var(--u)*58);line-height:1.15;display:flex;gap:calc(var(--u)*28);max-width:calc(var(--u)*690)}#dSum .nm{overflow:hidden;min-width:0;align-self:center;white-space:nowrap;letter-spacing:-.02em;line-height:1.25}
+#dSum{display:flex;gap:calc(var(--u)*30)}#dSum div{border:calc(var(--u)*6) solid var(--navy);box-shadow:0 0 0 calc(var(--u)*5) #fff;border-radius:calc(var(--u)*24);padding:calc(var(--u)*14) calc(var(--u)*30) calc(var(--u)*18);font-weight:800;font-size:calc(var(--u)*58);line-height:1.15;display:flex;gap:calc(var(--u)*28);max-width:calc(var(--u)*690)}#dSum .nm{overflow:hidden;min-width:0;align-self:center;white-space:nowrap;letter-spacing:-.02em;line-height:1.25}
 
 #dbar{position:fixed;left:50%;bottom:16px;transform:translate(-50%,0);display:none;gap:4px;padding:6px;background:var(--navy);border-radius:14px;font-size:15px;font-weight:700;max-width:calc(100vw - 16px);width:max-content;flex-wrap:wrap;justify-content:center;z-index:5;font-family:Manrope,AnekB,"Nirmala UI",sans-serif;cursor:default}
 .ds.dctl #dbar{display:flex}#dbar button[hidden]{display:none}
@@ -238,11 +242,11 @@ body.home{cursor:default!important}body.ds{cursor:none!important}body.ds:is(.dct
 @media(max-width:560px){#dNames .g{grid-template-columns:1fr}#dbar kbd{display:none}}
 
 /* preview: a clearly marked run that never saves anything */
-.pvb{position:absolute;right:calc(var(--u)*28);bottom:calc(var(--u)*28);z-index:2;background:#fff;color:var(--navy);border:calc(var(--u)*6) solid var(--navy);border-radius:99px;box-shadow:calc(var(--u)*6) calc(var(--u)*6) 0 var(--navy);font-weight:800;font-size:calc(var(--u)*56);line-height:1;padding:calc(var(--u)*20) calc(var(--u)*44) calc(var(--u)*27);cursor:pointer}.pvb:hover{background:var(--amber)}
+.pvb{position:absolute;right:calc(var(--u)*28);bottom:calc(var(--u)*28);z-index:2;background:#fff;color:var(--navy);border:calc(var(--u)*6) solid var(--navy);border-radius:99px;box-shadow:calc(var(--u)*6) calc(var(--u)*6) 0 var(--navy);font-weight:800;font-size:calc(var(--u)*56);line-height:1;padding:calc(var(--u)*20) calc(var(--u)*44) calc(var(--u)*27);cursor:pointer}.pvb:hover{background:var(--amber)}.pvb.up{bottom:calc(var(--u)*156)}.pvb[hidden]{display:none}
 #pv{position:absolute;z-index:6;top:0;left:50%;transform:translateX(-50%);display:none;align-items:center;gap:calc(var(--k)*10);white-space:nowrap;--k:calc(var(--u)*1);background:#fff;color:var(--navy);border:solid var(--navy);border-width:0 calc(var(--u)*4) calc(var(--u)*4);border-radius:0 0 calc(var(--u)*20) calc(var(--u)*20);padding:calc(var(--k)*8) calc(var(--k)*10) calc(var(--k)*10);font-size:calc(var(--k)*28);line-height:1}
 .pv #pv{display:flex}.pvbig #pv{--k:calc(var(--u)*1.9)}#pv b{font-weight:800;margin:0 calc(var(--k)*8)}.pvbig #pv b{display:none}#pv button{border:0;border-radius:calc(var(--k)*12);background:var(--orange);color:var(--navy);font-weight:700;padding:calc(var(--k)*10) calc(var(--k)*16) calc(var(--k)*13);cursor:pointer}#pv button:hover{background:var(--amber)}#pv kbd{font:inherit;font-weight:800;opacity:.7;margin-left:calc(var(--k)*8)}#pvH{background:var(--mist)!important}
 #tab{position:absolute;z-index:6;top:0;left:50%;transform:translate(-50%,-110%);visibility:hidden;display:flex;gap:calc(var(--u)*12);white-space:nowrap;background:#fff;border:solid var(--navy);border-width:0 calc(var(--u)*4) calc(var(--u)*4);border-radius:0 0 calc(var(--u)*20) calc(var(--u)*20);padding:calc(var(--u)*9) calc(var(--u)*12) calc(var(--u)*12);font-size:calc(var(--u)*32);line-height:1;transition:transform .35s,visibility .35s}
-.tabon #tab{transform:translate(-50%,0);visibility:visible}#tab button{border:0;border-radius:calc(var(--u)*12);background:var(--orange);color:var(--navy);font-weight:700;padding:calc(var(--u)*11) calc(var(--u)*22) calc(var(--u)*14);cursor:pointer}#tab button:hover{background:var(--amber)}#tab #tabR{background:var(--mist)}#tab kbd{font:inherit;font-weight:800;opacity:.7;margin-left:calc(var(--u)*8)}#tab [hidden]{display:none}
+.tabon #tab{transform:translate(-50%,0);visibility:visible}#tab button{border:0;border-radius:calc(var(--u)*12);background:var(--orange);color:var(--navy);font-weight:700;padding:calc(var(--u)*11) calc(var(--u)*22) calc(var(--u)*14);cursor:pointer}#tab button:hover{background:var(--amber)}#tab #tabR{background:var(--mist)}#tab kbd{font:inherit;font-weight:800;opacity:.7;margin-left:calc(var(--u)*8)}:is(#tab,#pv) [hidden]{display:none}#tab.three{font-size:calc(var(--u)*27);gap:calc(var(--u)*8)}#tab.three button{padding:calc(var(--u)*13) calc(var(--u)*15) calc(var(--u)*16)}#pv:has(#pvT:not([hidden])) b{display:none}#tab #tabT:not([hidden])~#tabH{background:var(--mist)}.rw .sum{padding-left:calc(var(--u)*24)}
 body:not(.ds) #tab{top:auto;bottom:0;transform:translate(-50%,110%);border-width:calc(var(--u)*4) calc(var(--u)*4) 0;border-radius:calc(var(--u)*20) calc(var(--u)*20) 0 0;padding:calc(var(--u)*10) calc(var(--u)*12) calc(var(--u)*10)}body.tabon:not(.ds) #tab{transform:translate(-50%,0)}
 body.tabon.tabon{cursor:default!important}
 body.pv.pv{cursor:default!important}
@@ -283,7 +287,7 @@ body.pv.pv{cursor:default!important}
   <div class="top"><svg viewBox="0 0 788 108" role="img" aria-label="onelittleweb"><use href="#globe" fill="url(#gg)"/><use href="#word" fill="#fff"/></svg><p id="hEvent"></p></div>
   <div id="games">
     <div><button id="gSpin" class="card" type="button"><b>Raffle Draw</b><span class="mini" aria-hidden="true"></span><span class="hubm" aria-hidden="true"><svg viewBox="0 0 126 108"><use href="#globe" fill="url(#gh)"/></svg></span></button><button id="vSpin" class="pvb" type="button" aria-label="Preview the raffle draw">Preview</button></div>
-    <div><button id="gShow" class="card" type="button"><b>Dumb Show</b><svg class="fig" viewBox="0 0 120 150" aria-hidden="true"><path/><circle r="14"/></svg></button><button id="vShow" class="pvb" type="button" aria-label="Preview Dumb Show">Preview</button></div>
+    <div><button id="gShow" class="card" type="button"><b>Dumb Show</b><svg class="fig" viewBox="0 0 120 150" aria-hidden="true"><path/><circle r="14"/></svg></button><button id="nShow" class="pvb up" type="button" hidden>New game</button><button id="vShow" class="pvb" type="button" aria-label="Preview Dumb Show">Preview</button></div>
   </div>
 </section>
 <section id="ds" aria-label="Dumb Show">
@@ -291,7 +295,7 @@ body.pv.pv{cursor:default!important}
   <div id="dTeams"><div class="team t0"><div class="nm"></div><div class="sc">0</div><div class="tag"></div></div><div class="team t1"><div class="nm"></div><div class="sc">0</div><div class="tag"></div></div></div>
   <div id="dMid">
     <div id="dSet"><div class="l"><h1>Dumb<br>Show</h1><p class="say">One member acts without a word. The team has 1 minute to guess, for 10 points.</p><svg class="fig" viewBox="0 0 120 150" aria-hidden="true"><path/><circle r="14"/></svg></div>
-      <form id="dForm" autocomplete="off"><div><label for="dA">First team</label><input id="dA" type="text" maxlength="24" placeholder="Orange Team" spellcheck="false"></div><div><label for="dB">Second team</label><input id="dB" type="text" maxlength="24" placeholder="Blue Team" spellcheck="false"></div><p id="dErr" role="alert"></p><button class="cta" type="submit">Start the game</button><button class="ln" type="button" id="dNm">Add character names (optional)</button></form></div>
+      <form id="dForm" autocomplete="off"><div><label for="dA">First team</label><input id="dA" type="text" maxlength="24" placeholder="Orange Team" spellcheck="false"><div class="sws" id="dPa" role="group" aria-label="First team's color"></div></div><div><label for="dB">Second team</label><input id="dB" type="text" maxlength="24" placeholder="Blue Team" spellcheck="false"><div class="sws" id="dPb" role="group" aria-label="Second team's color"></div></div><p id="dErr" role="alert"></p><button class="cta" type="submit">Start the game</button><button class="ln" type="button" id="dNm">Add character names (optional)</button></form></div>
     <div id="dTurn"><svg class="fig" viewBox="0 0 120 150" aria-hidden="true"><path/><circle r="14"/></svg><div><p class="big"></p><p class="say"></p></div></div>
     <div id="dAct"><p class="big"></p><div id="dClock" role="timer"><em>Paused</em><div id="dEmpty"><span></span></div><div id="dFull" aria-hidden="true"><span></span></div></div></div>
     <div id="dAsk"><p class="say"></p><p class="big"></p><p class="say pts"></p><div class="yn"><button type="button" id="dNo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Wrong<kbd>N</kbd></button><button type="button" id="dYes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5.5 5.5L20 6.5"/></svg>Right<kbd>Y</kbd></button></div></div>
@@ -303,8 +307,8 @@ body.pv.pv{cursor:default!important}
     <div id="dWho"><h2></h2><p id="dWinner"></p><div id="dSum"></div></div><div id="dFlash"></div></div>
   <div id="dFly" aria-hidden="true"><b>+10</b><small></small></div>
 </section>
-<div id="pv"><b>Preview</b><button type="button" id="pvJ">Skip<kbd>J</kbd></button><button type="button" id="pvE">Result<kbd>E</kbd></button><button type="button" id="pvH">Home<kbd>H</kbd></button></div>
-<div id="tab"><button type="button" id="tabH">Home<kbd>H</kbd></button><button type="button" id="tabR">Start again</button></div>
+<div id="pv"><b>Preview</b><button type="button" id="pvJ">Skip<kbd>J</kbd></button><button type="button" id="pvE">Result<kbd>E</kbd></button><button type="button" id="pvT" hidden>Extra round<kbd>T</kbd></button><button type="button" id="pvH">Home<kbd>H</kbd></button></div>
+<div id="tab"><button type="button" id="tabT" hidden>Extra round<kbd>T</kbd></button><button type="button" id="tabH">Home<kbd>H</kbd></button><button type="button" id="tabR">Start again</button></div>
 
 <canvas id="confetti" aria-hidden="true"></canvas>
 <div id="reh">Rehearsal</div>
@@ -330,11 +334,12 @@ body.pv.pv{cursor:default!important}
   <button data-k="s" type="button">Surrender<kbd>S</kbd></button>
   <button data-k="g" type="button">Play the finale again<kbd>G</kbd></button>
   <button data-k="w" type="button">Winner's name<kbd>W</kbd></button>
-  <button data-k="t" type="button">Tie-break<kbd>T</kbd></button>
+  <button data-k="t" type="button">Extra round<kbd>T</kbd></button>
   <button data-k="u" type="button">Undo<kbd>U</kbd></button>
   <button data-k="k" type="button"><span></span><kbd>K</kbd></button>
-  <button data-k="a" type="button">Character names<kbd>A</kbd></button>
-  <button data-k="r" type="button">Start again<kbd>R</kbd></button>
+  <button data-k="a" type="button">Names<kbd>A</kbd></button>
+  <button data-k="p" type="button">Colors<kbd>P</kbd></button>
+  <button data-k="r" type="button">New game<kbd>R</kbd></button>
   <button data-k="m" type="button"><span></span><kbd>M</kbd></button>
   <button data-k="f" type="button">Full screen<kbd>F</kbd></button>
   <button data-k="h" type="button">Home<kbd>H</kbd></button>
@@ -342,6 +347,8 @@ body.pv.pv{cursor:default!important}
 </nav>
 <dialog id="dNames" aria-labelledby="dNh"><form method="dialog" autocomplete="off"><h2 id="dNh">Character names</h2><p class="note" style="margin:0">Optional. You can see and correct the names here. In the game, a name appears only after its round ends.</p><div class="g"></div><div class="row"><span class="sp"></span><button class="b" type="button" id="dNno">Cancel</button><button class="b p" type="submit">Save</button></div></form></dialog>
 <dialog id="dWin" aria-labelledby="dWh"><form method="dialog" autocomplete="off"><h2 id="dWh">Winner's name</h2><div class="opts"></div><div><label for="dWn">Name to show on the screen</label><input type="text" id="dWn" maxlength="40" spellcheck="false"></div><div class="row"><span class="sp"></span><button class="b" type="button" id="dWno">Cancel</button><button class="b p" type="submit">Show the winner</button></div></form></dialog>
+<dialog id="dCols" aria-labelledby="dCh"><form method="dialog" autocomplete="off"><h2 id="dCh">Team colors</h2><div><b id="dCl0"></b><div class="sws" id="dC0"></div></div><div><b id="dCl1"></b><div class="sws" id="dC1"></div></div><p id="dCe" class="note bad" role="alert" style="margin:0"></p><div class="row"><span class="sp"></span><button class="b p" type="submit">Done</button></div></form></dialog>
+<dialog id="dAgain" aria-labelledby="dAgH"><form method="dialog" autocomplete="off"><h2 id="dAgH">Start a new game?</h2><p id="dAgT" style="margin:0"></p><div class="row"><button class="b" type="button" id="dAgC">Cancel</button><span class="sp"></span><button class="b" type="button" id="dAgN">New characters</button><button class="b p" type="button" id="dAgS">Same characters</button></div></form></dialog>
 
 <div id="toast" role="status"></div>
 
@@ -882,21 +889,51 @@ let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() 
 /* ---------- Dumb Show: two teams, a 1-minute clock, a scoreboard and a score card ---------- */
 const DS = (() => {
   const DKEY = "olw-dumbshow-v1", MIN = 60000, PTS = 10;
-  const blank = () => ({ teams: ["", ""], names: [], res: [], total: 10, ph: "setup", r: 0, left: MIN, why: "", win: "", hist: [] });      /* res[r]: w is the team that got the points, or -1 */
+  const blank = () => ({ teams: ["", ""], cols: ["", ""], names: [], res: [], total: 10, ph: "setup", r: 0, left: MIN, why: "", win: "", hist: [] });      /* res[r]: w is the team that got the points, or -1 */
   const PH = ["setup", "ready", "act", "judge", "chance", "result", "last", "final"];
   let D = blank();
   try {
     const o = JSON.parse(localStorage.getItem(DKEY));
-    if (o && (PH.includes(o.ph) || o.ph === "decide") && Array.isArray(o.res) && Array.isArray(o.names) && Array.isArray(o.teams) && Array.isArray(o.hist)) { D = { ...blank(), ...o }; for (const h of [D, ...D.hist]) if (h.ph === "decide") h.ph = "chance"; }
+    if (o && (PH.includes(o.ph) || o.ph === "decide") && Array.isArray(o.res) && Array.isArray(o.names) && Array.isArray(o.teams) && Array.isArray(o.hist)) { D = { ...blank(), ...o }; if (!Array.isArray(D.cols)) D.cols = ["", ""]; D.cols = [0, 1].map(i => /^#[0-9a-f]{6}$/i.test(D.cols[i]) ? D.cols[i] : ""); for (const h of [D, ...D.hist]) if (h.ph === "decide") h.ph = "chance"; }
   } catch {}
   const save = () => { if (pv) return; try { localStorage.setItem(DKEY, JSON.stringify({ ...D, left: live() })); } catch {} };
   /* the clock always comes back paused after a refresh */
   let endAt = 0, running = false, lastSec = null, lock = 0, card = false, flown = null;
   const live = () => running ? Math.max(0, endAt - performance.now()) : D.left;
   const nm = i => D.teams[i] || ["Orange Team", "Blue Team"][i], turn = r => r % 2, me = () => turn(D.r), opp = () => 1 - me();
+  const extra = i => Math.floor((i - 10) / 2) + 1;      /* round 11 and 12 are extra round 1, one for each team, and so on */
   const score = i => D.res.reduce((a, x) => a + (x && x.w === i ? PTS : 0), 0), tied = () => score(0) === score(1);
   const lead = () => tied() ? "" : nm(score(0) > score(1) ? 0 : 1);
   const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt !== undefined) e.textContent = txt; return e; };
+
+  /* --- team colors. cols[i] is what was picked by hand; "" follows a color word in the team's name, or the team's usual color. --- */
+  const PAL = [["Orange", "#FF6B2C", /orange|কমলা/], ["Red", "#E0112B", /\bred\b|লাল/], ["Pink", "#FF6FC4", /pink|গোলাপি|গোলাপী/], ["Yellow", "#FFD21F", /yellow|gold|হলুদ/], ["Green", "#12B34F", /green|সবুজ/], ["Blue", "#0095FF", /\bblue\b|নীল/], ["Purple", "#8B2BE2", /purple|violet|বেগুনি|বেগুনী/], ["White", "#FFFFFF", /white|সাদা/], ["Black", "#16182D", /black|কালো/]];
+  const rgb = c => [1, 3, 5].map(k => parseInt(c.slice(k, k + 2), 16)), lum = c => { const [r, g, b] = rgb(c).map(v => (v /= 255) <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * r + .7152 * g + .0722 * b; };
+  const vs = (a, b) => { const x = lum(a) + .05, y = lum(b) + .05; return x > y ? x / y : y / x; };
+  const near = (a, b) => { const [p, q] = [rgb(a), rgb(b)], m = (p[0] + q[0]) / 512, d = p.map((v, k) => (v - q[k]) ** 2); return Math.sqrt((2 + m) * d[0] + 4 * d[1] + (3 - m) * d[2]) < 130; };
+  const word = i => PAL.find(p => p[2].test(nm(i).toLowerCase()))?.[1] || "", wish = i => word(i) || PAL[i ? 5 : 0][1];
+  function col(i) {      /* a color picked by hand wins, and the other team steps aside to a free one */
+    if (D.cols[i]) return D.cols[i]; const o = D.cols[1 - i] || (i ? col(0) : ""), w = wish(i); if (!o && word(1) && !word(0) && near(w, word(1))) return PAL.find(p => !near(p[1], word(1)))[1];
+    return o && near(w, o) ? PAL.find(p => !near(p[1], o))[1] : w;
+  }
+  const mix = (a, b, t) => "#" + rgb(a).map((v, k) => Math.round(v + (rgb(b)[k] - v) * t).toString(16).padStart(2, "0")).join("");
+  const ink = c => vs(c, "#16182D") >= vs(c, "#FFFFFF") ? "#16182D" : "#FFFFFF";
+  function tint() {
+    const st = $("#ds").style; for (const i of [0, 1]) { const c = col(i), low = vs(c, "#1F00FF") < 2.2, set = (k, v) => st.setProperty(`--${k}${i}`, v); set("c", c); set("x", ink(c)); set("e", low ? "#FFFFFF" : "#16182D"); set("o", low ? "#FFFFFF" : "transparent"); set("f", low ? "#FFFFFF" : c); set("r", mix(c, lum(c) > .75 ? "#1F00FF" : "#FFFFFF", lum(c) > .75 ? .13 : .2)); set("w", lum(c) > .6 ? "#1F00FF" : "#FFFFFF"); }
+  }
+  /* the picker: one row of swatches for a team, used on the setup screen and in the Team colors window */
+  function picker(box, i, say) {
+    box.innerHTML = ""; const c = col(i), o = D.cols[1 - i], pick = v => {
+      if (D.cols[1 - i] && near(v, D.cols[1 - i])) { say(`${nm(1 - i)} already has that color. Pick another one.`); return pickers(); }
+      D.cols[i] = v; say(""); save(); render(); pickers();
+    };
+    for (const [n, v] of PAL) { const b = el("button", "sw" + (v === c ? " on" : "")); b.type = "button"; b.style.setProperty("--s", v); b.style.color = ink(v); b.setAttribute("aria-label", `${n} for ${nm(i)}`); b.setAttribute("aria-pressed", v === c); b.title = n; b.disabled = !!o && near(v, o); b.onclick = () => pick(v); box.append(b); }
+    const own = !PAL.some(p => p[1] === c), l = el("label", "sw any" + (own ? " on" : "")), n = el("input"); n.type = "color"; n.value = c.toLowerCase(); n.setAttribute("aria-label", `Another color for ${nm(i)}`); l.title = "Another color"; if (own) { l.style.setProperty("--s", c); l.style.color = ink(c); l.classList.add("own"); } n.onchange = () => pick(n.value.toUpperCase()); l.append(n); box.append(l);
+  }
+  function pickers() {
+    [["#dPa", 0], ["#dPb", 1]].forEach(([q, i]) => picker($(q), i, m => $("#dErr").textContent = m));
+    if ($("#dCols").open) [0, 1].forEach(i => { $("#dCl" + i).textContent = nm(i); picker($("#dC" + i), i, m => $("#dCe").textContent = m); });
+  }
 
   /* one line if it fits, then up to the given number of lines, then smaller */
   function fit(e, max, lines = 1) {
@@ -935,12 +972,14 @@ const DS = (() => {
   /* One line per round. Points stand in the column of the team that earned them, so each column adds up to the total above it.
      The round number wears the colour of the team whose turn it was. */
   function rows() {
-    const box = $("#dRows"); box.innerHTML = ""; box.style.gridTemplateRows = `repeat(${D.total},minmax(0,1fr))`; box.style.setProperty("--f", Math.min(1, 10 / D.total));
-    for (let i = 0; i < D.total; i++) {
+    /* extra rounds can go on for ever: past 12 rounds the first ones fold into one line, so the rest stay easy to read */
+    const box = $("#dRows"), from = D.total > 12 ? D.total - 10 : 0, lines = D.total - from + (from ? 1 : 0), f = Math.min(1, 10 / lines); box.innerHTML = ""; box.style.gridTemplateRows = `repeat(${lines},minmax(0,1fr))`; box.style.setProperty("--f", f);
+    if (from) for (const t of [0, 1]) { const c = el("div", "rw"), n = D.res.slice(0, from).reduce((a, x) => a + (x && x.w === t ? PTS : 0), 0); if (!t) c.append(el("span", "nm sum", `Rounds 1 to ${from > 10 ? "10, extra 1" + (from > 12 ? " to " + (from - 10) / 2 : "") : from}`)); c.append(n ? el("i", "t" + t, "+" + n) : el("i", "no", "0")); box.append(c); }
+    for (let i = from; i < D.total; i++) {
       const x = D.res[i], own = turn(i), now = i === D.r && D.ph === "result" ? " now" : "", cell = [el("div", "rw" + now), el("div", "rw" + now)];
-      cell[0].append(el("b", "t" + own, i + 1), el("span", "nm", x && D.names[i] || ""));
+      cell[0].append(el("b", "t" + own, i < 10 ? i + 1 : "E" + extra(i)), el("span", "nm", x && D.names[i] || (i < 10 ? "" : "Extra round " + extra(i))));
       for (const t of [0, 1]) if (x) cell[t].append(x.w === t ? el("i", "t" + t, (t === own ? "" : "Bonus ") + "+" + PTS) : el("i", "no", t === own ? "0" : x.w < 0 ? "No points" : "\u2013"));
-      box.append(...cell); const q = cell[0].querySelector(".nm"); if (q.textContent) fit(q, 34 * Math.min(1, 10 / D.total));
+      box.append(...cell); const q = cell[0].querySelector(".nm"); if (q.textContent) fit(q, 34 * f);
     }
   }
   function clock() {
@@ -950,15 +989,15 @@ const DS = (() => {
   function render() {
     if (game !== "ds") return; const ph = D.ph, showCard = card || ph === "result" || ph === "last" || ph === "final", paused = ph === "act" && !running;
     B.classList.toggle("dsetup", ph === "setup"); B.classList.toggle("dfinal", ph === "final" && stage > 0 && !card); B.classList.toggle("dcardon", showCard && !(ph === "final" && stage > 0 && !card)); B.classList.toggle("dask", ph === "judge" || ph === "chance"); B.classList.toggle("dpaused", paused);
-    const see = ph === "setup" ? "dSet" : showCard ? "dCard" : { ready: "dTurn", act: "dAct", judge: "dAsk", chance: "dAsk" }[ph];
+    tint(); const see = ph === "setup" ? "dSet" : showCard ? "dCard" : { ready: "dTurn", act: "dAct", judge: "dAsk", chance: "dAsk" }[ph];
     for (const e of $("#dMid").children) e.classList.toggle("see", e.id === see);
-    $("#dRound").textContent = ph === "setup" ? S.event : ph === "last" || ph === "final" ? "Final score" : D.r >= 10 ? "Tie-break" : `Round ${D.r + 1} of 10`;
+    $("#dRound").textContent = ph === "setup" ? S.event : ph === "last" || ph === "final" ? "Final score" : D.r >= 10 ? "Extra round " + extra(D.r) : `Round ${D.r + 1} of 10`;
     teams.forEach((t, i) => {
       const [n, sc, tag] = t.children; n.textContent = nm(i); if (!bump) sc.textContent = score(i);
       t.classList.toggle("on", ["ready", "act", "judge"].includes(ph) ? i === me() : ph === "chance" && i === opp()); tag.textContent = ph === "ready" ? "Acting" : "Guessing"; fit(n, 74); if (parseFloat(n.style.fontSize) < 62 * u) fit(n, B.classList.contains("dcardon") ? 54 : 62, 2);
     });
-    if (see === "dTurn") { const b = $("#dTurn .big"); b.textContent = nm(me()); fit(b, 170, 2); $("#dTurn .say").textContent = "Your turn! One of you acts without a word. The team has 1 minute to guess."; }
-    if (see === "dAct") { const b = $("#dAct .big"); b.textContent = `${nm(me())} is guessing`; fit(b, 92); clock(); }
+    if (see === "dTurn") { $("#dTurn").style.setProperty("--f", `var(--f${me()})`); const b = $("#dTurn .big"); b.textContent = nm(me()); fit(b, 170, 2); $("#dTurn .say").textContent = "Your turn! One of you acts without a word. The team has 1 minute to guess."; }
+    if (see === "dAct") { $("#dClock").className = "t" + me(); const b = $("#dAct .big"); b.textContent = `${nm(me())} is guessing`; fit(b, 92); clock(); }
     if (see === "dAsk") {
       const c = $("#dAsk"), b = $("#dAsk .big"), bonus = ph === "chance", w = bonus ? opp() : me(), s = Math.ceil(D.left / 1000); c.classList.toggle("t0", w === 0); c.classList.toggle("t1", w === 1);
       $("#dAsk .say").textContent = bonus ? { time: "Time's up!", gave: `${nm(me())} gave up.` }[D.why] || "Wrong answer." : s ? `Clock stopped with ${s} ${s === 1 ? "second" : "seconds"} left` : "Time's up!";
@@ -975,7 +1014,7 @@ const DS = (() => {
       $("#dWho h2").textContent = w ? "The winner is" : "Nobody loses"; const sum = $("#dSum"); sum.innerHTML = ""; for (const i of [0, 1]) { const d = el("div", "t" + i); d.append(el("span", "nm", nm(i)), el("span", "", score(i))); sum.append(d); fit(d.firstChild, 58); }
       huge($("#dWinner"), w || "It's a tie!", W - 150 * u, H - 470 * u);
     }
-    if (ph === "setup" && document.activeElement?.closest?.("#dForm") === null) { $("#dA").value = D.teams[0]; $("#dB").value = D.teams[1]; }
+    if (ph === "setup") pickers(); if (ph === "setup" && document.activeElement?.closest?.("#dForm") === null) { $("#dA").value = D.teams[0]; $("#dB").value = D.teams[1]; }
     dbar();
   }
   function dbar() {
@@ -983,7 +1022,7 @@ const DS = (() => {
     on(" ", !["setup", "chance", "final"].includes(ph) && !(ph === "judge" && !D.left) || card, card ? "Back" : { ready: "Start the minute", act: running ? "They answered" : "Carry on", judge: "Carry on with the clock", result: D.r + 1 < D.total ? "Next round" : "Final score", last: "Show the winner" }[ph] || "Back");
     on("y", act || ask); on("n", act || ask); on("s", act || ph === "judge"); on("g", ph === "final" && !stage);
     on("w", ph === "last" || ph === "final"); on("t", (ph === "last" || ph === "final") && tied()); on("u", D.hist.length > 0); on("k", ph === "ready" || (act && !running), card ? "Hide score card" : "Score card");
-    on("a", ph !== "final" && !(act && running)); on("r", ph !== "setup"); on("m", true, S.mute ? "Sound off" : "Sound on");
+    on("a", ph !== "final" && !(act && running)); on("p", ph !== "setup" && !(act && running) && !(ph === "final" && stage)); on("r", ph !== "setup"); on("m", true, S.mute ? "Sound off" : "Sound on");
   }
 
   /* --- controls: hidden while the clock runs and on the winner, where only C brings them up --- */
@@ -1038,15 +1077,21 @@ const DS = (() => {
     const p = Math.min(1, (now - race) / 4700), max = Math.max(PTS, score(0), score(1)); if (now === race) top2[0] = top2[1] = 0;
     [...document.querySelectorAll(".bars>div")].forEach((d, i) => { const q = p < 1 ? Math.max(0, Math.min(.98, p + .16 * Math.sin(p * 13 + i * Math.PI) * (1 - p))) : 1; top2[i] = Math.max(top2[i], q); d.style.setProperty("--v", (top2[i] * score(i) / max).toFixed(4)); d.firstElementChild.textContent = p < 1 ? Math.floor(top2[i] * score(i)) : score(i); });
   }
-  const HUES = [["#FFFFFF", "#FFE1CC", "#1F00FF", "#16182D"], ["#FF6B2C", "#FF9244", "#FFFFFF", "#E4E0FF"], ["#FFFFFF", "#1F00FF", "#16182D", "#FFE1CC"]];
+  const SPARK = ["#FFFFFF", "#FFD21F", "#FF9244", "#16182D", "#1F00FF", "#FFE1CC"], hues = () => { const t = winTeam(), on = t === 2 ? [col(0), col(1)] : [col(t)], h = SPARK.filter(c => on.every(b => vs(c, b) > 1.7)); return h.length > 1 ? h : ["#FFFFFF", "#16182D"]; };
   function rocket() {
-    if (game !== "ds" || !cv.width) return; const w = cv.width, h = cv.height, s = h / 1080, x = w * (.08 + Math.random() * .84), y = h * (.1 + Math.random() * .42), hue = HUES[winTeam()], c = hue[Core.randInt(4)], c2 = hue[Core.randInt(4)], n = 70, R0 = (420 + Math.random() * 320) * s;
+    if (game !== "ds" || !cv.width) return; const w = cv.width, h = cv.height, s = h / 1080, x = w * (.08 + Math.random() * .84), y = h * (.1 + Math.random() * .42), hue = hues(), c = hue[Core.randInt(hue.length)], c2 = hue[Core.randInt(hue.length)], n = 70, R0 = (420 + Math.random() * 320) * s;
     for (let i = 0; i < n; i++) { const a = i / n * 6.283, v = R0 * (i % 3 ? 1 : .55) * (.9 + Math.random() * .2); sparks.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, c: i % 3 ? c : c2, life: 1.5 + Math.random() * .5, w: (i % 3 ? 9 : 7) * s }); }
     if (sparks.length > 1400) sparks.splice(0, sparks.length - 1400);
   }
   function tieBreak() { snap(); D.total += 2; D.r++; D.why = ""; D.win = ""; D.left = MIN; sound(s => { s.hush(); s.go(); }); to("ready"); }
   function undo() { const h = D.hist.pop(); if (!h) return; running = false; Object.assign(D, h); sound(s => { s.hush(); s.swish(); }); to(h.ph, 500); }
-  function again() { if (running) pause(); ask("Start a new game?", "The scores, rounds and character names are cleared. The team names stay. It can't be undone.", "Start again", () => { const t = D.teams; D = blank(); D.teams = t; running = false; sound(s => s.hush()); to("setup"); }); }
+  /* a new game keeps the team names and colors, and the character names too if they want the same ones in the same order */
+  function again() {
+    if (running) pause(); const has = D.names.some(Boolean); $("#dAgS").hidden = !has; $("#dAgN").textContent = has ? "New characters" : "Start again"; $("#dAgN").classList.toggle("p", !has); $("#dAgT").textContent = "The scores and rounds are cleared. The team names and colors stay. It can't be undone." + (has ? " Do you want the same characters in the same order, or new ones?" : "");
+    document.activeElement?.blur(); $("#dAgain").showModal(); $("#dAgC").focus();
+  }
+  function fresh2(same) { const { teams: t, cols: c, names: n } = D; D = blank(); D.teams = t; D.cols = c; if (same) D.names = n; running = false; $("#dAgain").close(); sound(s => { s.hush(); if (same) s.chime(); }); to(same ? "ready" : "setup"); }
+  $("#dAgC").onclick = () => $("#dAgain").close(); $("#dAgS").onclick = () => fresh2(true); $("#dAgN").onclick = () => fresh2(false);
   function main() {
     if (card) { card = false; return render(); }
     ({ ready: start, act: pause, judge: carryOn, result: next, last: () => reveal(), final: () => stage === 3 && scene(0) })[D.ph]?.();
@@ -1055,11 +1100,12 @@ const DS = (() => {
   /* --- character names and the winner's name --- */
   function names() {
     if (running) return; const g = $("#dNames .g"); g.innerHTML = ""; const a = $("#dA").value.trim(), b = $("#dB").value.trim(), t = D.ph === "setup" ? [a || "Orange Team", b || "Blue Team"] : [nm(0), nm(1)];
-    for (let i = 0; i < D.total; i++) { const d = el("div"), l = el("label", "", `Round ${i + 1}, ${t[turn(i)]}`), n = el("input"); n.type = "text"; n.maxLength = 40; n.id = l.htmlFor = "dn" + i; n.autocomplete = "off"; n.spellcheck = false; n.value = D.names[i] || ""; d.append(l, n); g.append(d); }
+    for (let i = 0; i < D.total; i++) { const d = el("div"), l = el("label", "", `${i < 10 ? "Round " + (i + 1) : "Extra round " + extra(i)}, ${t[turn(i)]}`), n = el("input"); n.type = "text"; n.maxLength = 40; n.id = l.htmlFor = "dn" + i; n.autocomplete = "off"; n.spellcheck = false; n.value = D.names[i] || ""; d.append(l, n); g.append(d); }
     document.activeElement?.blur(); $("#dNames").showModal(); $("#dNames").scrollTop = 0; $("#dn" + D.r).focus();
   }
+  function colors() { if (running || D.ph === "setup" || (D.ph === "final" && stage)) return; $("#dCe").textContent = ""; document.activeElement?.blur(); $("#dCols").showModal(); pickers(); }
   $("#dNno").onclick = () => $("#dNames").close();
-  $("#dNames form").addEventListener("submit", () => { D.names = [...document.querySelectorAll("#dNames input")].map(e => e.value.trim()); save(); $("#dNames").close(); render(); });
+  $("#dNames form").addEventListener("submit", () => { const v = [...document.querySelectorAll("#dNames input")].map(e => e.value.trim()); D.names = [...v, ...D.names.slice(v.length)]; save(); $("#dNames").close(); render(); });
   function winner() {
     const o = $("#dWin .opts"), t = $("#dWn"); o.innerHTML = ""; t.value = D.win || lead();
     for (const i of [0, 1]) { const l = el("label"), r = el("input"); r.type = "radio"; r.name = "dw"; r.checked = t.value === nm(i); r.onchange = () => t.value = nm(i); l.append(r, `${nm(i)}, ${score(i)} points`); o.append(l); }
@@ -1069,7 +1115,7 @@ const DS = (() => {
   $("#dWin form").addEventListener("submit", () => { const v = $("#dWn").value.trim(); if (!v) return $("#dWn").focus(); $("#dWin").close(); reveal(v === lead() ? "" : v, D.ph === "final" ? 2 : 1); });
   $("#dYes").onclick = () => press("y"); $("#dNo").onclick = () => press("n"); for (const b of ["#dYes", "#dNo"]) $(b).addEventListener("click", e => e.currentTarget.blur());
   $("#dNm").onclick = names;
-  for (const i of ["#dA", "#dB"]) $(i).oninput = () => { D.teams = [$("#dA").value.trim(), $("#dB").value.trim()]; $("#dErr").textContent = ""; save(); };
+  for (const i of ["#dA", "#dB"]) $(i).oninput = () => { const t = i === "#dA" ? 0 : 1, was = word(t); D.teams = [$("#dA").value.trim(), $("#dB").value.trim()]; $("#dErr").textContent = ""; if (word(t) && word(t) !== was) D.cols[t] = ""; tint(); pickers(); save(); };
   $("#dForm").addEventListener("submit", e => {
     e.preventDefault(); const a = $("#dA").value.trim(), b = $("#dB").value.trim(); if ((a || "Orange Team").toLowerCase() === (b || "Blue Team").toLowerCase()) { $("#dErr").textContent = "Give the two teams different names."; return; }
     $("#dErr").textContent = ""; D.teams = [a, b]; document.activeElement?.blur(); startSound(); if (!document.fullscreenElement) full(true); wake(); sound(s => s.chime()); D.hist = []; D.r = 0; to("ready");
@@ -1079,7 +1125,7 @@ const DS = (() => {
   function press(k) {
     const ph = D.ph, live = performance.now() > lock;
     if (k === "c") return ph === "setup" ? 0 : show(!B.classList.contains("dctl"), 9000); if (k === "m") { mute(); return dbar(); } if (k === "f") return full(); if (k === "h") return home();
-    if (!live) return; if (k === " ") return main(); if (k === "a") return ph !== "final" && names();
+    if (!live) return; if (k === " ") return main(); if (k === "a") return ph !== "final" && names(); if (k === "p") return colors();
     if (k === "u") return undo(); if (k === "r") return ph !== "setup" && again();
     if (k === "k") { if (ph === "ready" || (ph === "act" && !running)) { card = !card; show(false); parts = []; render(); } return; }
     if (ph === "act" || ph === "judge" || ph === "chance") { if (k === "y") return right(); if (k === "n") return wrong(); if (k === "s" && ph !== "chance") return wrong("gave"); }
@@ -1098,7 +1144,7 @@ const DS = (() => {
   }
   /* --- preview: a game of its own, with a skip and a quick ending. The real game waits untouched. --- */
   let real = null;
-  function hold() { real = D; const t = D.teams; D = blank(); D.teams = [...t]; D.ph = "ready"; }
+  function hold() { real = D; D = blank(); D.teams = [...real.teams]; D.cols = [...real.cols]; D.ph = "ready"; }
   function release() { D = real; real = null; }
   function skip() {
     lock = 0; if (card) { card = false; return render(); } const ph = D.ph, l = live();
@@ -1115,6 +1161,7 @@ const DS = (() => {
   setInterval(() => { if (document.hidden && running) frame(performance.now()); }, 250);
   return {
     frame, render, stir: stirD, hold, release, skip, finish, again,
+    saved: () => D.ph !== "setup" && D.hist.length > 0, tieBreak, tied: () => D.ph === "final" && !D.win && tied(),
     ended: () => D.ph === "final" && !card && (stage === 3 ? 2 : stage ? 0 : 1),
     enter() { card = false; curtain(); show(false); render(); if (D.ph !== "setup") { wake(); } },
     leave() { if (running) { stop(); save(); } curtain(); clearInterval(bump); bump = 0; show(false); parts = []; sound(s => s.hush()); B.classList.remove("dsetup", "dfinal", "dpaused", "dlast", "dask", "dcardon"); },
@@ -1123,7 +1170,7 @@ const DS = (() => {
       /* while the screen asks Right or Wrong, the arrows answer and Enter or a clicker does nothing */
       const asking = D.ph === "judge" || D.ph === "chance", go = ["Enter", "PageDown", "ArrowRight"].includes(e.key);
       const k = asking && e.key === "ArrowRight" ? "y" : asking && e.key === "ArrowLeft" ? "n" : asking && go ? "" : go ? " " : e.key.toLowerCase();
-      if (k.length === 1 && " ynswtukagrmfhc".includes(k)) { e.preventDefault(); startSound(); press(k); }
+      if (k.length === 1 && " ynswtukagrmfhcp".includes(k)) { e.preventDefault(); startSound(); press(k); }
     }
   };
 })();
@@ -1160,11 +1207,12 @@ function result() {      /* "" when there is no winner or result on the screen *
   return game !== "spin" ? "" : boarding() ? (over() ? "s1" : "s3") : mode === "reveal" ? "s2" : "";
 }
 function tab(now) {
-  const k = result(); if (k !== tabKey) { tabKey = k; tabAt = now + ({ d1: 1500, d2: 7000, s1: 3500, s2: 5000, s3: 1500 }[k] || 0); $("#tabR").hidden = !k.endsWith("1"); }
+  const k = result(); if (k !== tabKey) { tabKey = k; tabAt = now + ({ d1: 1500, d2: 7000, s1: 3500, s2: 5000, s3: 1500 }[k] || 0); $("#tabR").hidden = !k.endsWith("1"); $("#tabR").textContent = game === "ds" ? "New game" : "Start again"; }
+  const tie = game === "ds" && DS.tied(); $("#tabT").hidden = !tie; $("#pvT").hidden = !(pv && tie && DS.ended()); $("#pvJ").hidden = !$("#pvT").hidden; $("#tab").classList.toggle("three", tie && k === "d1");
   B.classList.toggle("tabon", !!k && now >= tabAt);
 }
 addEventListener("mousemove", e => { if (tabKey && (e.movementX || e.movementY)) tabAt = 0; });
-$("#tabH").onclick = () => location.hash = ""; $("#tabR").onclick = () => game === "ds" ? DS.again() : startAgain();
+$("#tabT").onclick = $("#pvT").onclick = DS.tieBreak; $("#tabH").onclick = () => location.hash = ""; $("#tabR").onclick = () => game === "ds" ? DS.again() : startAgain();
 document.querySelectorAll("#tab button").forEach(b => b.addEventListener("click", () => b.blur()));
 
 /* --- which game is on the screen. The address remembers it, so a refresh stays in the same game. --- */
@@ -1174,9 +1222,11 @@ function route() {
   document.querySelectorAll("dialog[open]").forEach(d => d.close()); if (game === "ds") DS.leave(); if (game === "spin") { controls(false); parts = []; sound(s => s.hush()); }
   if (pv) endPreview(); if (p) startPreview(); view = to + p;
   const from = game; game = to; $("#stage").inert = to !== "spin"; B.classList.toggle("home", to === "home"); B.classList.toggle("ds", to === "ds"); document.title = (to === "ds" ? "Dumb Show" : "Raffle Draw") + (p ? " preview" : ""); $("#hEvent").textContent = S.event;
+  $("#nShow").hidden = !DS.saved();
   if (to === "ds") DS.enter(); if (to === "spin") { if (p || (from === "home" && mode === "gate" && over())) begin(); else { hold(20000); bar(); } }
 }
 for (const [b, h] of [["#gSpin", "raffle"], ["#gShow", "dumb-show"], ["#vSpin", "raffle-preview"], ["#vShow", "dumb-show-preview"]]) $(b).onclick = () => { if (b[1] === "v") startSound(); location.hash = h; };
+$("#nShow").onclick = () => { startSound(); location.hash = "dumb-show"; route(); DS.again(); };
 addEventListener("hashchange", route);
 
 /* --- go --- */
