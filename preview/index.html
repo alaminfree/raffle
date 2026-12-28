@@ -199,6 +199,11 @@ body.home{cursor:default!important}body.ds{cursor:none!important}body.ds:is(.dct
 .rw.now{background:#3a20ff}
 #dFly small{display:block;font-size:.36em;line-height:1.15;margin-top:.12em;white-space:nowrap}#dFly{position:absolute;z-index:3;left:0;top:0;text-align:center;font-weight:800;font-size:calc(var(--u)*150);line-height:1;padding:calc(var(--u)*18) calc(var(--u)*44) calc(var(--u)*28);border:calc(var(--u)*6) solid var(--e);border-radius:calc(var(--u)*34);visibility:hidden}
 
+.dwide.dcardon #ds{padding:calc(var(--u)*30) calc(var(--u)*60);gap:calc(var(--u)*22)}.dwide.dcardon #dMid{margin-top:0}
+.dwide.dcardon .team{height:calc(var(--u)*136)}.dwide.dcardon .team .sc{font-size:calc(var(--u)*118)}.dwide.dcardon .team.t1{flex-direction:row-reverse;text-align:right}
+.dwide #dHead{position:absolute;left:calc(var(--u)*470);right:calc(var(--u)*350);top:calc(var(--u)*-253);height:calc(var(--u)*76)}.dwide #dHead .big{width:auto;min-width:0;max-width:100%;white-space:nowrap}.dwide #dHead .slot{padding:calc(var(--u)*4) calc(var(--u)*28)}
+.dwide .rw{font-size:calc(var(--u)*52*var(--f,1))}.dwide .rw>b{width:calc(var(--u)*100)}.dwide .rw:nth-child(even){justify-content:flex-start;padding:0 0 0 calc(var(--u)*38)}.dwide .rw:nth-child(even) i{margin:0 0 0 -.5em}
+
 /* setup */
 #dSet{gap:calc(var(--u)*70);align-items:stretch}
 #dSet .l{flex:1;min-width:0;display:flex;flex-direction:column}#dSet h1{font-weight:800;font-size:calc(var(--u)*150);line-height:.98;letter-spacing:-.045em}#dSet .l .say{margin-top:calc(var(--u)*26);font-size:calc(var(--u)*42)}#dSet .l .fig{flex:1;min-height:0;margin-top:calc(var(--u)*40);align-self:flex-start;margin-left:calc(var(--u)*60)}
@@ -243,13 +248,14 @@ body.home{cursor:default!important}body.ds{cursor:none!important}body.ds:is(.dct
 
 /* preview: a clearly marked run that never saves anything */
 .pvb{position:absolute;right:calc(var(--u)*28);bottom:calc(var(--u)*28);z-index:2;background:#fff;color:var(--navy);border:calc(var(--u)*6) solid var(--navy);border-radius:99px;box-shadow:calc(var(--u)*6) calc(var(--u)*6) 0 var(--navy);font-weight:800;font-size:calc(var(--u)*56);line-height:1;padding:calc(var(--u)*20) calc(var(--u)*44) calc(var(--u)*27);cursor:pointer}.pvb:hover{background:var(--amber)}.pvb.up{bottom:calc(var(--u)*156)}.pvb[hidden]{display:none}
-#pv{position:absolute;z-index:6;top:0;left:50%;transform:translate(-50%,-110%);visibility:hidden;transition:transform .3s,visibility .3s;display:none;align-items:center;gap:calc(var(--k)*10);white-space:nowrap;--k:calc(var(--u)*1.7);background:#fff;color:var(--navy);border:solid var(--navy);border-width:0 calc(var(--u)*4) calc(var(--u)*4);border-radius:0 0 calc(var(--u)*20) calc(var(--u)*20);padding:calc(var(--k)*8) calc(var(--k)*10) calc(var(--k)*10);font-size:calc(var(--k)*28);line-height:1}
+#pv{position:absolute;z-index:6;top:0;left:50%;transform:translate(-50%,-110%);visibility:hidden;transition:transform .3s,visibility .3s;display:none;align-items:center;gap:calc(var(--k)*10);white-space:nowrap;--k:calc(var(--u)*1.3);background:#fff;color:var(--navy);border:solid var(--navy);border-width:0 calc(var(--u)*4) calc(var(--u)*4);border-radius:0 0 calc(var(--u)*20) calc(var(--u)*20);padding:calc(var(--k)*8) calc(var(--k)*10) calc(var(--k)*10);font-size:calc(var(--k)*28);line-height:1}
 .pv #pv{display:flex}.pvbig #pv{transform:translate(-50%,0);visibility:visible}#pvm{position:absolute;z-index:6;left:calc(var(--u)*12);top:calc(var(--u)*10);display:none;background:var(--navy);color:#fff;font-weight:700;font-size:calc(var(--u)*20);line-height:1;padding:calc(var(--u)*5) calc(var(--u)*12) calc(var(--u)*7);border-radius:99px;opacity:.75;pointer-events:none}.pv #pvm{display:block}#pv b{font-weight:800;margin:0 calc(var(--k)*8)}#pv b{display:none}#pv button{border:0;border-radius:calc(var(--k)*12);background:var(--orange);color:var(--navy);font-weight:700;padding:calc(var(--k)*10) calc(var(--k)*16) calc(var(--k)*13);cursor:pointer}#pv button:hover{background:var(--amber)}#pv kbd{font:inherit;font-weight:800;opacity:.7;margin-left:calc(var(--k)*8)}#pvH{background:var(--mist)!important}
 #tab{position:absolute;z-index:6;top:0;left:50%;transform:translate(-50%,-110%);visibility:hidden;display:flex;gap:calc(var(--u)*12);white-space:nowrap;background:#fff;border:solid var(--navy);border-width:0 calc(var(--u)*4) calc(var(--u)*4);border-radius:0 0 calc(var(--u)*20) calc(var(--u)*20);padding:calc(var(--u)*9) calc(var(--u)*12) calc(var(--u)*12);font-size:calc(var(--u)*32);line-height:1;transition:transform .35s,visibility .35s}
 .tabon #tab{transform:translate(-50%,0);visibility:visible}#tab button{border:0;border-radius:calc(var(--u)*12);background:var(--orange);color:var(--navy);font-weight:700;padding:calc(var(--u)*11) calc(var(--u)*22) calc(var(--u)*14);cursor:pointer}#tab button:hover{background:var(--amber)}#tab #tabR{background:var(--mist)}#tab kbd{font:inherit;font-weight:800;opacity:.7;margin-left:calc(var(--u)*8)}:is(#tab,#pv) [hidden]{display:none}#tab.three{font-size:calc(var(--u)*27);gap:calc(var(--u)*8)}#tab.three button{padding:calc(var(--u)*13) calc(var(--u)*15) calc(var(--u)*16)}#pv:has(#pvT:not([hidden])) b{display:none}#tab #tabT:not([hidden])~#tabH{background:var(--mist)}.rw .sum{padding-left:calc(var(--u)*24)}
 body:not(.ds) #tab{top:auto;bottom:0;transform:translate(-50%,110%);border-width:calc(var(--u)*4) calc(var(--u)*4) 0;border-radius:calc(var(--u)*20) calc(var(--u)*20) 0 0;padding:calc(var(--u)*10) calc(var(--u)*12) calc(var(--u)*10)}body.tabon:not(.ds) #tab{transform:translate(-50%,0)}
 body.tabon.tabon{cursor:default!important}
 body.pvbig.pvbig{cursor:default!important}
+.dwide.dcardon :is(#tab,#pv){left:auto;right:calc(var(--u)*60);transform:translate(0,-110%)}.dwide.dcardon.tabon #tab,.dwide.dcardon.pvbig #pv{transform:none}.dwide.dcardon:is(.tabon,.pvbig) #dRound{visibility:hidden}
 
 </style>
 </head>
@@ -972,6 +978,7 @@ const DS = (() => {
   const teams = [...document.querySelectorAll("#dTeams .team")]; let bump = 0;
   /* One line per round. Points stand in the column of the team that earned them, so each column adds up to the total above it.
      The round number wears the colour of the team whose turn it was. */
+  const wide = () => W >= H * 1.62;      /* a 16:9 screen or a short browser window: the headline moves up beside the logo and the rows get its room */
   function rows() {
     /* extra rounds can go on for ever: past 12 rounds the first ones fold into one line, so the rest stay easy to read */
     const box = $("#dRows"), from = D.total > 12 ? D.total - 10 : 0, lines = D.total - from + (from ? 1 : 0), f = Math.min(1, 10 / lines); box.innerHTML = ""; box.style.gridTemplateRows = `repeat(${lines},minmax(0,1fr))`; box.style.setProperty("--f", f);
@@ -980,7 +987,7 @@ const DS = (() => {
       const x = D.res[i], own = turn(i), now = i === D.r && D.ph === "result" ? " now" : "", cell = [el("div", "rw" + now), el("div", "rw" + now)];
       cell[0].append(el("b", "t" + own, i < 10 ? i + 1 : "E" + extra(i)), el("span", "nm", x && D.names[i] || (i < 10 ? "" : "Extra round " + extra(i))));
       for (const t of [0, 1]) if (x) cell[t].append(x.w === t ? el("i", "t" + t, (t === own ? "" : "Bonus ") + "+" + PTS) : el("i", "no", t === own ? "0" : x.w < 0 ? "No points" : "\u2013"));
-      box.append(...cell); const q = cell[0].querySelector(".nm"); if (q.textContent) fit(q, 34 * f);
+      box.append(...cell); const q = cell[0].querySelector(".nm"); if (q.textContent) fit(q, (wide() ? 46 : 34) * f);
     }
   }
   function clock() {
@@ -990,7 +997,7 @@ const DS = (() => {
   function render() {
     if (game !== "ds") return; const ph = D.ph, showCard = card || ph === "result" || ph === "last" || ph === "final", paused = ph === "act" && !running;
     B.classList.toggle("dsetup", ph === "setup"); B.classList.toggle("dfinal", ph === "final" && stage > 0 && !card); B.classList.toggle("dcardon", showCard && !(ph === "final" && stage > 0 && !card)); B.classList.toggle("dask", ph === "judge" || ph === "chance"); B.classList.toggle("dpaused", paused);
-    tint(); const see = ph === "setup" ? "dSet" : showCard ? "dCard" : { ready: "dTurn", act: "dAct", judge: "dAsk", chance: "dAsk" }[ph];
+    tint(); B.classList.toggle("dwide", wide()); const see = ph === "setup" ? "dSet" : showCard ? "dCard" : { ready: "dTurn", act: "dAct", judge: "dAsk", chance: "dAsk" }[ph];
     for (const e of $("#dMid").children) e.classList.toggle("see", e.id === see);
     $("#dRound").textContent = ph === "setup" ? S.event : ph === "last" || ph === "final" ? "Final score" : D.r >= 10 ? "Extra round " + extra(D.r) : `Round ${D.r + 1} of 10`;
     teams.forEach((t, i) => {
@@ -1007,7 +1014,7 @@ const DS = (() => {
     if (see === "dCard") {
       const x = D.res[D.r], h = $("#dHead"); h.innerHTML = "";
       const w = D.win || lead(), words = ph === "result" ? (x.w === me() ? `${PTS} points to ${nm(me())}` : x.w === opp() ? `Bonus ${PTS} points to ${nm(opp())}` : "No points this round") : ph === "last" ? "All rounds are done" : ph === "final" ? (w ? `${w} wins!` : `It's a tie, ${score(0)} each!`) : "Score card";
-      const team = ph === "result" ? x.w : ph === "final" ? winTeam() : -1, b = el("p", "big" + (team === 0 || team === 1 ? " slot t" + team : ""), words); h.append(b); fit(b, team === 0 || team === 1 ? 60 : 86); rows();
+      const team = ph === "result" ? x.w : ph === "final" ? winTeam() : -1, b = el("p", "big" + (team === 0 || team === 1 ? " slot t" + team : ""), words); h.append(b); fit(b, wide() ? (team === 0 || team === 1 ? 50 : 62) : team === 0 || team === 1 ? 60 : 86); rows();
     }
     if (ph === "final" && stage && !card) {
       const w = D.win || lead(), f = $("#dFinal"); f.className = ["", "fa", "fb", "fc"][stage] + " wt" + winTeam(); $("#dRace h2").textContent = "The final score";
