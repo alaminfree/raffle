@@ -246,7 +246,7 @@ body.home{cursor:default!important}body.ds{cursor:none!important}body.ds:is(.dct
 #pv{position:absolute;z-index:6;top:0;left:50%;transform:translateX(-50%);display:none;align-items:center;gap:calc(var(--k)*10);white-space:nowrap;--k:calc(var(--u)*1);background:#fff;color:var(--navy);border:solid var(--navy);border-width:0 calc(var(--u)*4) calc(var(--u)*4);border-radius:0 0 calc(var(--u)*20) calc(var(--u)*20);padding:calc(var(--k)*8) calc(var(--k)*10) calc(var(--k)*10);font-size:calc(var(--k)*28);line-height:1}
 .pv #pv{display:flex}.pvbig #pv{--k:calc(var(--u)*1.9)}#pv b{font-weight:800;margin:0 calc(var(--k)*8)}.pvbig #pv b{display:none}#pv button{border:0;border-radius:calc(var(--k)*12);background:var(--orange);color:var(--navy);font-weight:700;padding:calc(var(--k)*10) calc(var(--k)*16) calc(var(--k)*13);cursor:pointer}#pv button:hover{background:var(--amber)}#pv kbd{font:inherit;font-weight:800;opacity:.7;margin-left:calc(var(--k)*8)}#pvH{background:var(--mist)!important}
 #tab{position:absolute;z-index:6;top:0;left:50%;transform:translate(-50%,-110%);visibility:hidden;display:flex;gap:calc(var(--u)*12);white-space:nowrap;background:#fff;border:solid var(--navy);border-width:0 calc(var(--u)*4) calc(var(--u)*4);border-radius:0 0 calc(var(--u)*20) calc(var(--u)*20);padding:calc(var(--u)*9) calc(var(--u)*12) calc(var(--u)*12);font-size:calc(var(--u)*32);line-height:1;transition:transform .35s,visibility .35s}
-.tabon #tab{transform:translate(-50%,0);visibility:visible}#tab button{border:0;border-radius:calc(var(--u)*12);background:var(--orange);color:var(--navy);font-weight:700;padding:calc(var(--u)*11) calc(var(--u)*22) calc(var(--u)*14);cursor:pointer}#tab button:hover{background:var(--amber)}#tab #tabR{background:var(--mist)}#tab kbd{font:inherit;font-weight:800;opacity:.7;margin-left:calc(var(--u)*8)}:is(#tab,#pv) [hidden]{display:none}#tab #tabT:not([hidden])~#tabH{background:var(--mist)}.rw .sum{padding-left:calc(var(--u)*24)}
+.tabon #tab{transform:translate(-50%,0);visibility:visible}#tab button{border:0;border-radius:calc(var(--u)*12);background:var(--orange);color:var(--navy);font-weight:700;padding:calc(var(--u)*11) calc(var(--u)*22) calc(var(--u)*14);cursor:pointer}#tab button:hover{background:var(--amber)}#tab #tabR{background:var(--mist)}#tab kbd{font:inherit;font-weight:800;opacity:.7;margin-left:calc(var(--u)*8)}:is(#tab,#pv) [hidden]{display:none}#tab.three{font-size:calc(var(--u)*27);gap:calc(var(--u)*8)}#tab.three button{padding:calc(var(--u)*13) calc(var(--u)*15) calc(var(--u)*16)}#pv:has(#pvT:not([hidden])) b{display:none}#tab #tabT:not([hidden])~#tabH{background:var(--mist)}.rw .sum{padding-left:calc(var(--u)*24)}
 body:not(.ds) #tab{top:auto;bottom:0;transform:translate(-50%,110%);border-width:calc(var(--u)*4) calc(var(--u)*4) 0;border-radius:calc(var(--u)*20) calc(var(--u)*20) 0 0;padding:calc(var(--u)*10) calc(var(--u)*12) calc(var(--u)*10)}body.tabon:not(.ds) #tab{transform:translate(-50%,0)}
 body.tabon.tabon{cursor:default!important}
 body.pv.pv{cursor:default!important}
@@ -337,8 +337,8 @@ body.pv.pv{cursor:default!important}
   <button data-k="t" type="button">Extra round<kbd>T</kbd></button>
   <button data-k="u" type="button">Undo<kbd>U</kbd></button>
   <button data-k="k" type="button"><span></span><kbd>K</kbd></button>
-  <button data-k="a" type="button">Character names<kbd>A</kbd></button>
-  <button data-k="p" type="button">Team colors<kbd>P</kbd></button>
+  <button data-k="a" type="button">Names<kbd>A</kbd></button>
+  <button data-k="p" type="button">Colors<kbd>P</kbd></button>
   <button data-k="r" type="button">New game<kbd>R</kbd></button>
   <button data-k="m" type="button"><span></span><kbd>M</kbd></button>
   <button data-k="f" type="button">Full screen<kbd>F</kbd></button>
@@ -368,7 +368,7 @@ body.pv.pv{cursor:default!important}
 </form></dialog>
 <dialog id="ask" aria-labelledby="askT"><form method="dialog"><h2 id="askT"></h2><p id="askB"></p><div class="row"><span class="sp"></span><button class="b" type="button" id="askNo">Cancel</button><button class="b p" type="button" id="askYes"></button></div></form></dialog>
 
-<script>
+<script>if(location.search.includes("seed"))localStorage.setItem("olw-dumbshow-v1","{\"teams\": [\"Green Tigers\", \"Blue Lions\"], \"cols\": [\"\", \"\"], \"names\": [\"Name one\", \"\", \"Name three\", \"A rather long character name\", \"\", \"\", \"\", \"\", \"\", \"\", \"\", \"\", \"Name 13\"], \"res\": [{\"w\": 0, \"why\": \"\"}, {\"w\": 1, \"why\": \"\"}, {\"w\": 0, \"why\": \"\"}, {\"w\": 1, \"why\": \"\"}, {\"w\": 1, \"why\": \"\"}, {\"w\": 0, \"why\": \"\"}, {\"w\": 0, \"why\": \"\"}, {\"w\": 1, \"why\": \"\"}, {\"w\": 0, \"why\": \"\"}, {\"w\": 1, \"why\": \"\"}, {\"w\": -1, \"why\": \"\"}, {\"w\": -1, \"why\": \"\"}, {\"w\": 0, \"why\": \"\"}, {\"w\": 1, \"why\": \"\"}], \"total\": 14, \"ph\": \"last\", \"r\": 13, \"left\": 60000, \"why\": \"\", \"win\": \"\", \"hist\": []}")</script><script>
 /* ---------- Draw logic. The winner is chosen here, before anything moves. ---------- */
 const Core = {
   DEFAULT: "58372 19486 72941 36825 95163 41729 68254 23597 87416 54683 83519 46287 91735 30684 75842 12496 68913 54378 29165 97624 61948 28573 84721 49365 17289 93614 56482 71836 32957 86539".split(" "),
@@ -1208,7 +1208,7 @@ function result() {      /* "" when there is no winner or result on the screen *
 }
 function tab(now) {
   const k = result(); if (k !== tabKey) { tabKey = k; tabAt = now + ({ d1: 1500, d2: 7000, s1: 3500, s2: 5000, s3: 1500 }[k] || 0); $("#tabR").hidden = !k.endsWith("1"); $("#tabR").textContent = game === "ds" ? "New game" : "Start again"; }
-  const tie = game === "ds" && DS.tied(); $("#tabT").hidden = !tie; $("#pvT").hidden = !(pv && tie && DS.ended());
+  const tie = game === "ds" && DS.tied(); $("#tabT").hidden = !tie; $("#pvT").hidden = !(pv && tie && DS.ended()); $("#pvJ").hidden = !$("#pvT").hidden; $("#tab").classList.toggle("three", tie && k === "d1");
   B.classList.toggle("tabon", !!k && now >= tabAt);
 }
 addEventListener("mousemove", e => { if (tabKey && (e.movementX || e.movementY)) tabAt = 0; });
