@@ -952,12 +952,12 @@ const DS = (() => {
       const [n, sc, tag] = t.children; n.textContent = nm(i); if (!bump) sc.textContent = score(i);
       t.classList.toggle("on", ["ready", "act", "judge"].includes(ph) ? i === me() : ph === "chance" && i === opp()); tag.textContent = ph === "ready" ? "Acting" : "Guessing"; fit(n, 74); if (parseFloat(n.style.fontSize) < 62 * u) fit(n, B.classList.contains("dcardon") ? 54 : 62, 2);
     });
-    if (see === "dTurn") { const b = $("#dTurn .big"); b.textContent = nm(me()); fit(b, 170, 2); $("#dTurn .say").textContent = "Your turn to guess! One of you acts without a word, and the team has 1 minute."; }
+    if (see === "dTurn") { const b = $("#dTurn .big"); b.textContent = nm(me()); fit(b, 170, 2); $("#dTurn .say").textContent = "Your turn! One of you acts without a word. The team has 1 minute to guess."; }
     if (see === "dAct") { const b = $("#dAct .big"); b.textContent = `${nm(me())} is guessing`; fit(b, 92); clock(); }
     if (see === "dAsk") {
       const c = $("#dAsk"), b = $("#dAsk .big"), bonus = ph === "chance", w = bonus ? opp() : me(), s = Math.ceil(D.left / 1000); c.classList.toggle("t0", w === 0); c.classList.toggle("t1", w === 1);
       $("#dAsk .say").textContent = bonus ? { time: "Time's up!", gave: `${nm(me())} gave up.` }[D.why] || "Wrong answer." : s ? `Clock stopped with ${s} ${s === 1 ? "second" : "seconds"} left` : "Time's up!";
-      b.textContent = bonus ? `${nm(w)}${/s$/i.test(nm(w)) ? "'" : "'s"} chance!` : `Did ${nm(w)} get it right?`; fit(b, 132, 2); $("#dAsk .pts").textContent = bonus ? "Bonus 10 points for the right answer" : "";
+      b.textContent = bonus ? `${nm(w)}${/s$/i.test(nm(w)) ? "'" : "'s"} chance!` : `Did ${nm(w)} get it right?`; b.style.whiteSpace = "nowrap"; fit(b, 124); if (parseFloat(b.style.fontSize) < 84 * u) { b.style.whiteSpace = ""; fit(b, 92, 2); } $("#dAsk .pts").textContent = bonus ? "Bonus 10 points for the right answer" : "";
     }
     if (see === "dCard") {
       const x = D.res[D.r], h = $("#dHead"); h.innerHTML = "";
