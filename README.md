@@ -1,15 +1,33 @@
-# Raffle spinner
+# Raffle draw and Dumb Show
 
-A full-screen raffle wheel for an event screen. Open the page, press **Start the draw**, then use the keyboard:
+Two full-screen games for an event screen. The first screen offers both: click one, or press **1** or **2**. The mouse pointer and the controls hide by themselves. **C** shows or hides the controls, **F** is full screen, **M** is sound and **H** goes back to the two games.
+
+## Raffle draw
 
 - **Space**: spin, then go on to the next prize
-- **C**: show or hide the controls
 - **X**: the winner isn't here, draw again for the same prize
+- **U**: undo the last draw
+- **W**: show the winners
 - **S**: start the draw again from the last prize, after a confirmation that clears all winners
 - **R**: start or end a rehearsal, which saves nothing
 - **N**: numbers, prizes and screen settings
-- **F**: full screen
 
-Winners are saved only in the browser that runs the draw. The page works offline once it has loaded.
+## Dumb Show
 
-The Manrope typeface is used under the SIL Open Font License.
+Two teams take turns for 10 rounds. A right guess within 1 minute is 10 points. If the team gives up or runs out of time, the other team can guess for the same 10 points.
+
+- **Space**: start the minute, pause it, go on to the next round, show the winner
+- **Y**: right answer
+- **S**: surrender
+- **O**: the other team got it
+- **X**: nobody got it
+- **U**: undo
+- **N**: character names (optional, typed as dots)
+- **K**: score card
+- **W**: pick or type the winner's name, after the last round
+- **T**: tie-break, one more round each
+- **R**: start again, after a confirmation
+
+Winners and scores are saved only in the browser that runs the game. The page works offline once it has loaded.
+
+The Manrope and Anek Bangla typefaces are used under the SIL Open Font License.
