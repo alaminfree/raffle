@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Raffle draw spinner</title>
+<title>Raffle Draw</title>
 <meta name="claude:search" content="Full-screen raffle draw wheel for a live event on an LED wall. The operator presses Space to spin a giant numbered wheel, which slows to a winning ticket number and reveals it on a huge ticket with confetti and a fanfare. Also called a prize wheel, lucky draw or random number picker. Blue, orange and navy.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-6 -12 138 132'%3E%3Crect x='-6' y='-12' width='138' height='132' rx='28' fill='%231F00FF'/%3E%3Cpath fill='%23FF9244' d='M56.5 9.2A26.5 13.6 13 1 1 108.1 21.2A26.5 13.6 13 1 1 56.5 9.2ZM72.9 8.2A10.7 5.6 10 1 0 93.9 12.0A10.7 5.6 10 1 0 72.9 8.2ZM49.8 4.6C43 8 36 13 33 17.6C29.5 26 39 40 62 50C74 54.6 86 57 96 57C113 56.6 123.2 50 123.2 41C123 35 119.5 29.5 115.2 25C115 35 110 39.5 95.5 39.6C79 39 66 34.5 55 26.5C45 19 43 15 49.8 4.6ZM0 16C8 18.5 16 23 23.8 26.4L17 29.4C29 43 42 53 58 59.6C70 64 80 66.8 94 66.8C108 66.8 117 63 124.8 56.5C125.8 66 123 75 118.6 78.4C110 83.5 103 85.4 94 85.4C78 85 66 82 54 77C36 69 21 57 10.3 41.6L9.6 47.2C4 41 .8 29 0 16ZM17.3 57.8C22 66 29 72.5 40 79C54 86.8 70 90.8 88 90.7C99 90.4 107 88 115 83.7C108 95 97 102 82.5 102C66 101.6 50 97 37 90.4C25 83.5 20 72 17.3 57.8ZM34.5 92C50 100 68 105 89.7 104.2C84 107.4 78 108 70 108C56 106.8 44 100.5 34.5 92Z'/%3E%3C/svg%3E">
@@ -94,6 +94,8 @@ body.gate.hold{cursor:none}
 .boarding #board{display:flex}
 #board h2{white-space:nowrap}#board header{display:flex;justify-content:space-between;align-items:center;gap:calc(var(--u)*60)}
 #board h2{font-size:calc(var(--u)*92);font-weight:800;letter-spacing:-.035em;line-height:1}
+#board header p{font-weight:600;font-size:calc(var(--u)*46);line-height:1.2;margin-top:calc(var(--u)*16);color:var(--mist)}
+#board header p:empty{display:none}
 #board header svg{height:calc(var(--u)*62);flex:none;overflow:visible}
 #grid{flex:1;min-height:0;display:grid;gap:calc(var(--g)*.16)}
 #grid div{background:#fff;color:var(--blue);border:calc(var(--u)*4) solid var(--navy);border-radius:calc(var(--g)*.16);box-shadow:calc(var(--u)*8) calc(var(--u)*8) 0 var(--navy);display:flex;align-items:center;font-weight:800;font-size:var(--g);line-height:1;letter-spacing:-.02em;overflow:hidden}
@@ -167,7 +169,7 @@ dialog input[type=radio],dialog input[type=checkbox]{width:20px;height:20px;acce
       <div id="digits"></div><div id="stub"><div><span></span><small></small></div></div></div>
   </div>
 </section>
-<section id="board"><header><h2></h2><svg viewBox="0 0 788 108" aria-hidden="true"><use href="#globe" fill="url(#gg)"/><use href="#word" fill="#fff"/></svg></header><div id="grid"></div></section>
+<section id="board"><header><div><h2></h2><p></p></div><svg viewBox="0 0 788 108" aria-hidden="true"><use href="#globe" fill="url(#gg)"/><use href="#word" fill="#fff"/></svg></header><div id="grid"></div></section>
 <canvas id="confetti" aria-hidden="true"></canvas>
 <div id="reh">Rehearsal</div>
 </div>
@@ -187,7 +189,7 @@ dialog input[type=radio],dialog input[type=checkbox]{width:20px;height:20px;acce
 
 <dialog id="panel" aria-labelledby="ph"><form method="dialog" autocomplete="off">
   <h2 id="ph">Numbers and settings</h2>
-  <div class="two"><div><label for="fEvent">Event name</label><input type="text" id="fEvent" maxlength="60"></div><div><label for="fDraw">Draw name</label><input type="text" id="fDraw" maxlength="60"></div></div>
+  <div class="two"><div><label for="fDraw">Main title</label><input type="text" id="fDraw" maxlength="60"></div><div><label for="fEvent">Small line under it</label><input type="text" id="fEvent" maxlength="60"></div></div>
   <div><label for="fNums">Ticket numbers</label><textarea id="fNums" spellcheck="false"></textarea><p class="note" id="count"></p><p class="note">Put each number on its own line, or type a range like 001-500. Leading zeros are kept.</p></div>
   <div class="two"><div><label for="fPrizes">Number of prizes</label><input type="number" id="fPrizes" min="0" max="50" step="1"><p class="note">The last prize is drawn first and 1st prize is drawn last. Enter 0 to draw without prizes.</p></div>
     <div><label for="fNames">Prize names (optional)</label><textarea id="fNames" rows="3" style="height:88px" spellcheck="false"></textarea><p class="note">One per line, starting with 1st prize.</p></div></div>
@@ -353,6 +355,8 @@ let S = fresh();
 try { const o = JSON.parse(localStorage.getItem(KEY)); if (o && Array.isArray(o.nums) && Array.isArray(o.log)) S = { ...S, ...o }; } catch {}
 for (const e of S.log) if (e.t === "win" && e.p === undefined) e.p = 0, e.p = Core.prize(S) || 0;      /* winners saved before prizes existed */
 const over = () => Core.prize(S) === 0, prizeName = p => p ? Core.ord(p) + " prize" : "", named = p => p && S.names[p - 1] || "";
+/* the raffle is the headline, the event is the small line under it */
+const headline = () => S.draw || S.event || "Raffle Draw", subline = () => S.event && S.event.toLowerCase() !== headline().toLowerCase() ? S.event : "";
 /* In a rehearsal the real winners are parked, and nothing drawn is ever saved. Closing or refreshing the page ends it. */
 let parked = null;
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(parked ? { ...S, log: parked } : S)); } catch {} };
@@ -397,7 +401,7 @@ const cells = (el, v) => { el.innerHTML = ""; for (const c of v) { const i = doc
 function label(p) { const f = $("#for"); f.textContent = prizeName(p); f.style.maxWidth = side.style.width; if (named(p)) { const e = document.createElement("small"); e.textContent = named(p); f.append(e); } }
 function text() {
   const w = parseFloat(side.style.width), hh = parseFloat(side.style.height), p = Core.pool(S), h = $("#title h1"), gate = mode === "gate", pz = Core.prize(S), done = pz === 0, all = !p.length && !done;
-  const name = all ? (S.nums.length ? "Every ticket has been drawn" : "No ticket numbers yet") : gate || pz === null ? S.event || "Raffle Draw" : done ? "All prizes drawn" : prizeName(pz);
+  const name = all ? (S.nums.length ? "Every ticket has been drawn" : "No ticket numbers yet") : gate || pz === null ? headline() : done ? "All prizes drawn" : prizeName(pz);
   /* the most even break into up to three lines, set as large as the column allows */
   measure.font = "800 100px Manrope";
   const words = name.trim().split(/\s+/); let best = null;
@@ -405,7 +409,7 @@ function text() {
   tryBreak([words.join(" ")]);
   for (let i = 1; i < words.length; i++) { tryBreak([words.slice(0, i).join(" "), words.slice(i).join(" ")]); for (let j = i + 1; j < words.length; j++) tryBreak([words.slice(0, i).join(" "), words.slice(i, j).join(" "), words.slice(j).join(" ")]); }
   h.textContent = best.ls.join("\n"); h.style.fontSize = best.fs + "px";
-  $("#title p").textContent = all ? (S.nums.length ? "Press W to show all the winners." : "Press N to add them.") : gate || pz === null ? S.draw : named(pz) || S.event || S.draw; $("#title p").style.fontSize = !gate && named(pz) ? 64 * u + "px" : "";
+  $("#title p").textContent = all ? (S.nums.length ? "Press W to show all the winners." : "Press N to add them.") : gate || pz === null ? subline() : named(pz) || headline(); $("#title p").style.fontSize = !gate && named(pz) ? 64 * u + "px" : "";
   label(run ? run.prize : pz);
   const L = Math.max(3, ...slices.map(s => s.length), 0); $("#live").style.fontSize = Math.min(w / (L * .64), (pz === null ? 1 : .8) * hh * (W < H ? .42 : .5)) + "px";
   /* latest winners */
@@ -510,7 +514,7 @@ function sweep(open, ms, done) {
 function reveal(w, pz) {
   controls(false); const grand = pz === 1; B.classList.toggle("grand", grand); $("#card h2").textContent = pz ? prizeName(pz) + " winner!" : "We have a winner!";
   mode = "busy"; const sq = B.classList.contains("sq"), n = wins().length, d = $("#digits"); d.innerHTML = '<div class="cells"></div>'; const row = d.firstChild; cells(row, w);
-  $("#stub span").textContent = pz ? named(pz) || S.draw || S.event : "Winner " + n; $("#stub small").textContent = pz && S.draw ? S.event : S.draw || S.event;
+  $("#stub span").textContent = pz ? named(pz) || headline() : "Winner " + n; $("#stub small").textContent = pz && !named(pz) ? subline() : headline();
   const k = parseFloat(document.documentElement.style.getPropertyValue("--k")); row.style.fontSize = "100px"; row.style.fontSize = Math.min((sq ? 560 : 480) * k, 100 * (sq ? 1540 : 1290) * k / Math.max(1, row.offsetWidth)) + "px";
   const sw = $("#stub div"), size = (sq ? 124 : 82) * k, small = $("#stub small"); sw.style.fontSize = small.style.fontSize = ""; const over = sw.offsetWidth / ((sq ? 1560 : 560) * k); if (over > 1) { sw.style.fontSize = size / over + "px"; small.style.fontSize = (sq ? 70 : 34) * k / (sq ? over : 1) + "px"; }
   rev.style.visibility = "visible"; rev.style.clipPath = wedge(.01, 1); rev.classList.add("show");
@@ -555,11 +559,11 @@ function board(on = !boarding()) {
   const from = mode === "reveal"; B.classList.remove("fin"); if (!from) controls(false);
   B.classList.toggle("boarding", on); lockUntil = performance.now() + 400;
   if (on) {
-    const ws = wins(), gr = $("#grid"); $("#board h2").textContent = (S.event ? S.event + " " : "") + "winners"; measure.font = "800 100px Manrope"; $("#board h2").style.fontSize = Math.min(92 * u, 100 * (W - 700 * u) / measure.measureText($("#board h2").textContent).width) + "px"; gr.innerHTML = "";
+    const ws = wins(), gr = $("#grid"); $("#board h2").textContent = headline().replace(/\s+winners$/i, "") + " Winners"; $("#board header p").textContent = subline(); measure.font = "800 100px Manrope"; $("#board h2").style.fontSize = Math.min(92 * u, 100 * (W - 700 * u) / measure.measureText($("#board h2").textContent).width) + "px"; gr.innerHTML = "";
     gr.className = ""; const card = (x, i) => { const d = document.createElement("div"), b = document.createElement("b"), s = document.createElement("span"); b.textContent = x.p ? Core.ord(x.p) : i + 1; s.textContent = x.n; d.append(b, s); return d; };
     if (!ws.length) { gr.innerHTML = "<p>No winners yet.</p>"; gr.style.cssText = ""; }
     else {
-      const gw = W - 180 * u, gh = H - 160 * u - 92 * u - 50 * u, L = Math.max(...ws.map(x => x.n.length)), tab = Math.max(1.9, ...ws.map(x => x.p ? Core.ord(x.p).length * .62 + .75 : 0)), cellW = .64 * L + .75 + tab / 2, first = ws.find(x => x.p === 1);
+      const gw = W - 180 * u, gh = H - 160 * u - (subline() ? 164 : 92) * u - 50 * u, L = Math.max(...ws.map(x => x.n.length)), tab = Math.max(1.9, ...ws.map(x => x.p ? Core.ord(x.p).length * .62 + .75 : 0)), cellW = .64 * L + .75 + tab / 2, first = ws.find(x => x.p === 1);
       if (first) return podium(gr, first, ws.filter(x => x !== first).sort((a, b) => (a.p || 99) - (b.p || 99)), gw, gh, cellW, tab, card), sweepOff(from);
       let best = [0, 1, 1];
       for (let c = 1; c <= ws.length; c++) { const r = Math.ceil(ws.length / c), f = Math.min(gw / (c * (cellW + .16)), gh / (r * 1.62), 190 * u); if (f > best[0] * 1.001) best = [f, c, r]; }
