@@ -1,0 +1,19 @@
+<!DOCTYPE html><meta charset="utf-8"><meta name="robots" content="noindex"><title>Phone check</title><style>body{margin:0;background:#888;font:12px sans-serif;display:flex;flex-wrap:wrap;gap:12px;padding:6px}figure{margin:0}iframe{border:0;display:block;background:#fff}</style><script>
+const T="58372 19486 72941 36825 95163 41729 68254 23597 87416 54683 83519 46287 91735 30684 75842 12496 68913 54378 29165 97624 61948 28573 84721 49365 17289 93614 56482 71836 32957 86539".split(" ");
+const R=(log,o={})=>({"olw-raffle-v1":JSON.stringify({event:"Annual Retreat 2026",draw:"Raffle Draw",nums:T,log,prizes:3,names:[],len:3,repeat:false,mute:true,fit:"fill",ratio:[10,7],px:[780,546],...o})});
+const w=(n,p)=>({n,t:"win",p}),W3=[w("58372",3)],W2=[...W3,w("19486",2)],W1=[...W2,w("72941",1)];
+const res=[0,1,0,1,1,-1,1,1,0,1].map(w=>({w,why:""})),D=(o)=>({...R([]),"olw-dumbshow-v1":JSON.stringify({teams:["",""],cols:["",""],names:["Name one","","Name three","A rather long character name"],res:[],total:10,ph:"ready",r:0,left:60000,why:"",win:"",hist:[],...o})});
+const P=[390,664],F=[390,844,[47,0,34,0]],L=[844,340,[0,47,21,47]];
+const SETS={
+ a:[[P,"",R([])],[P,"#raffle",R([])],[P,"#raffle",R([]),[[600,"#pGo"]]],[P,"#raffle",R(W3),[[600,"#pGo"]]]],
+ b:[[P,"#raffle",R(W3),[[600,"#pGo"],[2000,"#pGo"]]],[P,"#raffle",R(W2),[[600,"#pGo"],[2000,"#pGo"]]],[P,"#raffle",R(W1),[[600,"#pGo"]]],[P,"#raffle",R(W3),[[600,"#pGo"],[1500,"#pMore"]]]],
+ c:[[L,"",R([])],[L,"#raffle",R(W2),[[600,"#pGo"]]],[L,"#raffle",R(W3),[[600,"#pGo"],[2000,"#pGo"]]],[L,"#raffle",R(W1),[[600,"#pGo"]]]],
+ d:[[F,"#raffle",R(W3),[[600,"#pGo"]]],[F,"#raffle",R(W1),[[600,"#pGo"]]],[P,"#raffle-preview",R([])],[P,"#raffle",R(W3),[[600,"#pGo"],[1500,"#pMore"],[2200,"#bSet"]]]],
+ e:[[P,"#dumb-show",D({ph:"setup"})],[P,"#dumb-show",D({r:4})],[P,"#dumb-show",D({}),[[700,"#pGo"]]],[P,"#dumb-show",D({ph:"judge",left:20000})]],
+ f:[[P,"#dumb-show",D({ph:"chance",left:20000,why:"wrong"})],[P,"#dumb-show",D({ph:"result",r:3,res:res.slice(0,4)})],[P,"#dumb-show",D({ph:"last",r:9,res}),[[700,"#pGo"]]],[P,"#dumb-show",D({ph:"final",r:9,res})]],
+ g:[[L,"#dumb-show",D({ph:"setup"})],[L,"#dumb-show",D({r:4})],[L,"#dumb-show",D({}),[[700,"#pGo"]]],[L,"#dumb-show",D({ph:"chance",left:20000,why:"wrong"})]],
+ h:[[L,"#dumb-show",D({ph:"final",r:9,res})],[L,"#dumb-show",D({r:4}),[[700,"#pMore"]]],[P,"#dumb-show",D({r:4}),[[700,"#pMore"]]]],
+ z:[[P,"",{}]]};
+const CASES=window.CASES=SETS[new URLSearchParams(location.search).get("s")||"a"].map(([[W,H,ins],hash,store,tap])=>({W,H,ins,hash,store,tap}));
+CASES.forEach((c,i)=>{const f=document.createElement("iframe");f.width=c.W;f.height=c.H;f.src="index.html?v="+Math.random()+"&i="+i+c.hash;document.body?document.body.append(f):addEventListener("DOMContentLoaded",()=>document.body.append(f))});
+</script><body></body>
